@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: hotel_sql
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Hahoangvy0707@
+    ports:
+      - "1433:1433"
+    volumes:
+      - hotel_sql_data:/var/opt/mssql
+    networks:
+      - hotelnet
+
+  web:
+    build:
+      context: ./           
+      dockerfile: ./Presentation/Dockerfile
+    container_name: Presentation
+    depends_on:
+      - db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=db;Database=khachsan;User=sa;Password=Hahoangvy0707@;MultipleActiveResultSets=true;TrustServerCertificate=True
+    ports:
+      - "8080:8080"
+    networks:
+      - hotelnet
+
+volumes:
+  hotel_sql_data:
+
+networks:
+  hotelnet:
+
+

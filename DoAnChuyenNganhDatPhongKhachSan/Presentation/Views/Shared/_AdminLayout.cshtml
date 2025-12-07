@@ -1,0 +1,485 @@
+﻿@using System.Security.Claims
+@{
+    Layout = null;
+    var adminName = User.FindFirstValue(ClaimTypes.Name) ?? "Admin";
+    var adminEmail = User.FindFirstValue(ClaimTypes.Email) ?? "";
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+
+    <style>
+        :root {
+            --sidebar-width: 250px;
+            --topbar-height: 60px;
+            --primary-color: #667eea;
+            --dark-bg: #0f172a;
+            --light-bg: #f5f7fb;
+            --text-light: #e5e7eb;
+            --text-dark: #1f2937;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--light-bg);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        /* ===== TOP BAR ===== */
+        .admin-topbar {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            height: var(--topbar-height);
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+            .topbar-brand i {
+                font-size: 1.8rem;
+            }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-dark);
+        }
+
+            .user-info i {
+                font-size: 1.5rem;
+                color: var(--primary-color);
+            }
+
+        .user-info-text {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.9rem;
+        }
+
+        .user-info-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .user-info-email {
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        .btn-logout {
+            padding: 6px 14px;
+            border: 1px solid #dc2626;
+            color: #dc2626;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+            .btn-logout:hover {
+                background: #fee2e2;
+                color: #991b1b;
+            }
+
+        /* ===== MAIN LAYOUT ===== */
+        .admin-layout {
+            display: flex;
+            min-height: calc(100vh - var(--topbar-height));
+        }
+
+        /* ===== SIDEBAR ===== */
+        .admin-sidebar {
+            width: var(--sidebar-width);
+            background: var(--dark-bg);
+            color: var(--text-light);
+            min-height: calc(100vh - var(--topbar-height));
+            overflow-y: auto;
+            padding-top: 16px;
+        }
+
+        .sidebar-title {
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6b7280;
+            margin-top: 16px;
+            margin-bottom: 8px;
+        }
+
+            .sidebar-title:first-child {
+                margin-top: 0;
+            }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            margin: 2px 8px;
+            border-radius: 6px;
+        }
+
+            .nav-item a:hover {
+                background: #1f2937;
+                color: white;
+            }
+
+        .nav-item.active > a {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .nav-item i {
+            font-size: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .admin-main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+                font-weight: 700;
+                color: var(--text-dark);
+                margin-bottom: 4px;
+            }
+
+            .page-header p {
+                color: #6b7280;
+                font-size: 0.95rem;
+            }
+
+        /* Alert Styles */
+        .alert {
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 20px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @@keyframes slideDown {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            color: #0c4a6e;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* Scrollbar */
+        .admin-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .admin-sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .admin-sidebar::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 3px;
+        }
+
+            .admin-sidebar::-webkit-scrollbar-thumb:hover {
+                background: #4b5563;
+            }
+
+        .admin-main::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .admin-main::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .admin-main::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 4px;
+        }
+
+            .admin-main::-webkit-scrollbar-thumb:hover {
+                background: #9ca3af;
+            }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            : root
+
+        {
+            --sidebar-width: 200px;
+        }
+
+        .topbar-right {
+            gap: 10px;
+        }
+
+        .user-info-text {
+            display: none;
+        }
+
+        .admin-main {
+            padding: 16px;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP BAR -->
+    <header class="admin-topbar">
+        <div class="topbar-brand">
+            <i class="bi bi-building"></i>
+            <span>Lux Hotel</span>
+        </div>
+
+        <div class="topbar-right">
+            <div class="user-info">
+                <i class="bi bi-person-circle"></i>
+                <div class="user-info-text">
+                    <span class="user-info-name">@adminName</span>
+                    <span class="user-info-email">@adminEmail</span>
+                </div>
+            </div>
+
+            <form method="post" action="/Admin/AdminAuth/Logout" class="m-0">
+                <button type="submit" class="btn-logout">
+                    <i class="bi bi-box-arrow-right me-1"></i>Đăng Xuất
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <!-- LAYOUT: SIDEBAR + CONTENT -->
+    <div class="admin-layout">
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+            <!-- Thống Kê -->
+            <div class="sidebar-title">Thống Kê</div>
+            <ul class="nav-menu">
+                <li class="nav-item @(currentController == "Admin" ? "active" : "")">
+                    <a href="/Admin/Index">
+                        <i class="bi bi-graph-up"></i>
+                        <span>Tổng Quan</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Đặt Phòng -->
+            <div class="sidebar-title">Đặt Phòng</div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/Admin/NewBookings">
+                        <i class="bi bi-clock-history"></i>
+                        <span>Phòng Mới Đặt</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/Admin/PaymentBookings">
+                        <i class="bi bi-credit-card"></i>
+                        <span>Xác Nhận Thanh Toán</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/Admin/BookingHistory">
+                        <i class="bi bi-folder-open"></i>
+                        <span>Hồ Sơ Đặt Phòng</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Quản Lý -->
+            <div class="sidebar-title">Quản Lý</div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/Admin/Customers">
+                        <i class="bi bi-people"></i>
+                        <span>Khách Hàng</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/Admin/GetRooms">
+                        <i class="bi bi-door-open"></i>
+                        <span>Phòng</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/Admin/GetRoomType">
+                        <i class="bi bi-layers me-2"></i>
+                        <span>Loại Phòng</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/Admin/Amenities">
+                        <i class="bi bi-building"></i>
+                        <span>Tiện Nghi</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/Admin/Feedbacks">
+                        <i class="bi bi-chat-dots"></i>
+                        <span>Phản Hồi</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/Admin/Reviews">
+                        <i class="bi bi-star-half"></i>
+                        <span>Đánh Giá</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Cài Đặt -->
+            <div class="sidebar-title">Cài Đặt</div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/Admin/SiteSetting">
+                        <i class="bi bi-gear"></i>
+                        <span>Cấu Hình</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/Admin/Slides">
+                        <i class="bi bi-images"></i>
+                        <span>Slide</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle me-2"></i>
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-circle me-2"></i>
+                    @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["Info"] != null)
+            {
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <i class="bi bi-info-circle me-2"></i>
+                    @TempData["Info"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Active Nav Item Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const currentUrl = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-item a');
+
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentUrl) {
+                    link.closest('.nav-item').classList.add('active');
+                }
+            });
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

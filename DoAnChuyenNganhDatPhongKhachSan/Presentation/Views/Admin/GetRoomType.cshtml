@@ -1,0 +1,191 @@
+﻿@model List<Domain.Entities.RoomType>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var allFacilities = ViewBag.AllFacilities as List<Domain.Entities.Facility>;
+    var allFeatures = ViewBag.AllFeatures as List<Domain.Entities.Feature>;
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold">Quản Lý Loại Phòng</h2>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#roomTypeModal" id="btnAddRT">
+        <i class="bi bi-plus-lg"></i> Thêm loại phòng mới
+    </button>
+</div>
+<div>
+    <table class="table table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Tên loại</th>
+                <th>Giá/Đêm</th>
+                <th>Khách tối đa</th>
+                <th>Tiện nghi</th>
+                <th>Đặc tính</th>
+                <th>Mô tả</th>
+                <th>Sửa/Xoá</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="8" class="text-center text-muted">Chưa có loại phòng nào</td></tr>
+            }
+            else
+            {
+                var idx = 1;
+                foreach (var t in Model)
+                {
+                    <tr>
+                        <td>@idx</td>
+                        <td>@t.Name</td>
+                        <td>@t.PricePerNight.ToString("N0") VND</td>
+                        <td>@t.MaxGuests</td>
+                        <td>
+                            @foreach (var fac in t.RoomFacilities.Select(x => x.Facility.Name))
+                            {
+                                <span class="badge bg-success mb-1">@fac</span>
+                            }
+                        </td>
+                        <td>
+                            @foreach (var f in t.RoomFeatures.Select(x => x.Feature.Name))
+                            {
+                                <span class="badge bg-info mb-1">@f</span>
+                            }
+                        </td>
+                        <td>@t.Description</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary btn-edit-rt"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#roomTypeModal"
+                                    data-id="@t.Id"
+                                    data-name="@t.Name"
+                                    data-price="@t.PricePerNight"
+                                    data-maxguests="@t.MaxGuests"
+                                    data-description="@t.Description"
+                                    data-features="@string.Join(',', t.RoomFeatures.Select(x => x.FeatureId))"
+                                    data-facilities="@string.Join(',', t.RoomFacilities.Select(x => x.FacilityId))">
+                                Sửa
+                            </button>
+                            <form asp-controller="Admin" asp-action="DeleteRoomType" asp-route-id="@t.Id" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Xoá loại phòng này?');">Xoá</button>
+                            </form>
+                        </td>
+                    </tr>
+                    idx++;
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal Thêm/Sửa -->
+<div class="modal fade" id="roomTypeModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form id="roomTypeForm" method="post" asp-action="EditRoomType" asp-controller="Admin">
+                @Html.AntiForgeryToken()
+                <input type="hidden" id="roomTypeId" name="Id" value="0" />
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalLabel">Thêm / Sửa loại phòng</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Tên loại phòng</label>
+                        <input id="roomTypeName" name="Name" type="text" class="form-control" required />
+                        <label class="form-label mt-2">Giá mỗi đêm (VND)</label>
+                        <input id="roomTypePrice" name="PricePerNight" type="number" min="0" class="form-control" required />
+                        <label class="form-label mt-2">Khách tối đa</label>
+                        <input id="roomTypeMaxGuests" name="MaxGuests" type="number" min="1" class="form-control" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Tiện nghi</label>
+                        <div>
+                            @foreach (var fac in allFacilities)
+                            {
+                                <label class="form-check form-check-inline">
+                                    <input class="form-check-input roomtype-facility-checkbox" type="checkbox" name="SelectedFacilityIds" value="@fac.Id" />
+                                    @fac.Name
+                                </label>
+                            }
+                        </div>
+                        <label class="form-label mt-2">Đặc tính</label>
+                        <div>
+                            @foreach (var f in allFeatures)
+                            {
+                                <label class="form-check form-check-inline">
+                                    <input class="form-check-input roomtype-feature-checkbox" type="checkbox" name="SelectedFeatureIds" value="@f.Id" />
+                                    @f.Name
+                                </label>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label mt-2">Mô tả</label>
+                        <textarea id="roomTypeDesc" name="Description" rows="3" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Huỷ</button>
+                    <button type="submit" class="btn btn-dark px-4">Lưu thay đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const editBtns = document.querySelectorAll(".btn-edit-rt");
+            const form = document.getElementById("roomTypeForm");
+            const modalLabel = document.getElementById("modalLabel");
+
+            editBtns.forEach(btn => {
+                btn.addEventListener("click", function () {
+                    document.getElementById("roomTypeId").value = this.dataset.id;
+                    document.getElementById("roomTypeName").value = this.dataset.name;
+                    document.getElementById("roomTypePrice").value = this.dataset.price;
+                    document.getElementById("roomTypeMaxGuests").value = this.dataset.maxguests;
+                    document.getElementById("roomTypeDesc").value = this.dataset.description || "";
+
+                    // Tích checked tiện nghi/đặc tính
+                    let features = (this.dataset.features || "").split(',');
+                    let facilities = (this.dataset.facilities || "").split(',');
+
+                    document.querySelectorAll(".roomtype-feature-checkbox").forEach(cb => cb.checked = false);
+                    document.querySelectorAll(".roomtype-facility-checkbox").forEach(cb => cb.checked = false);
+
+                    document.querySelectorAll(".roomtype-feature-checkbox").forEach(cb => { if (features.includes(cb.value)) cb.checked = true; });
+                    document.querySelectorAll(".roomtype-facility-checkbox").forEach(cb => { if (facilities.includes(cb.value)) cb.checked = true; });
+
+                    form.setAttribute("action", "@Url.Action("EditRoomType", "Admin")");
+                    modalLabel.innerText = "Cập nhật loại phòng";
+                });
+            });
+
+            const addBtn = document.getElementById("btnAddRT");
+            addBtn?.addEventListener("click", function () {
+                document.getElementById("roomTypeId").value = 0;
+                document.getElementById("roomTypeName").value = "";
+                document.getElementById("roomTypePrice").value = 0;
+                document.getElementById("roomTypeMaxGuests").value = 1;
+                document.getElementById("roomTypeDesc").value = "";
+
+                document.querySelectorAll(".roomtype-feature-checkbox").forEach(cb => cb.checked = false);
+                document.querySelectorAll(".roomtype-facility-checkbox").forEach(cb => cb.checked = false);
+
+                form.setAttribute("action", "@Url.Action("CreateRoomType", "Admin")");
+                modalLabel.innerText = "Thêm loại phòng mới";
+            });
+        });
+    </script>
+}
+@if (TempData["EditError"] != null)
+{
+    <script>alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["EditError"])));</script>
+}
+@if (TempData["EditSuccess"] != null)
+{
+    <script>alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["EditSuccess"])));</script>
+}

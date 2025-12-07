@@ -1,0 +1,365 @@
+﻿@model List<Domain.Entities.BookingDetail>
+@using Domain.Enums
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Hồ Sơ Đặt Phòng";
+}
+
+<!-- Page Header -->
+<div class="page-header mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="fw-bold mb-2">
+                <i class="bi bi-folder2-open me-2"></i>Hồ Sơ Đặt Phòng
+            </h1>
+            <p class="text-muted">Danh sách lịch sử tất cả đơn đặt phòng</p>
+        </div>
+        <div class="text-end">
+            <div class="badge bg-primary fs-6 p-3 mb-2">
+                📊 @ViewBag.TotalCount đơn
+            </div>
+            <br />
+            <div class="badge bg-success fs-6 p-3">
+                💰 @ViewBag.TotalRevenue.ToString("N0") VND
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search & Filter Bar -->
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <!-- Status Filter -->
+            <div class="col-md-3">
+                <label class="form-label small fw-bold mb-2">📊 Lọc Trạng Thái</label>
+                <select name="status" class="form-select form-select-sm">
+                    <option value="Tất cả"
+                            selected="@(ViewBag.StatusFilter == "Tất cả" || string.IsNullOrEmpty(ViewBag.StatusFilter) ? "selected" : "")">
+                        ✅ Tất cả trạng thái
+                    </option>
+                    <option value="Chờ xác nhận"
+                            selected="@(ViewBag.StatusFilter == "Chờ xác nhận" ? "selected" : "")">
+                        ⏳ Chờ xác nhận
+                    </option>
+                    <option value="Đã xác nhận"
+                            selected="@(ViewBag.StatusFilter == "Đã xác nhận" ? "selected" : "")">
+                        ✔️ Đã xác nhận
+                    </option>
+                    <option value="Đã thanh toán"
+                            selected="@(ViewBag.StatusFilter == "Đã thanh toán" ? "selected" : "")">
+                        💳 Đã thanh toán
+                    </option>
+                    <option value="Đã hủy"
+                            selected="@(ViewBag.StatusFilter == "Đã hủy" ? "selected" : "")">
+                        ❌ Đã hủy
+                    </option>
+                </select>
+            </div>
+
+            <!-- Search -->
+            <div class="col-md-7">
+                <label class="form-label small fw-bold mb-2">🔍 Tìm Kiếm</label>
+                <input type="text"
+                       name="search"
+                       class="form-control form-control-sm"
+                       placeholder="Mã đơn, tên khách, SĐT, tên phòng..."
+                       value="@ViewBag.SearchTerm" />
+            </div>
+
+            <!-- Buttons -->
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary btn-sm w-100">
+                    <i class="bi bi-search me-1"></i>Tìm
+                </button>
+                @if (!string.IsNullOrEmpty(ViewBag.SearchTerm) || ViewBag.StatusFilter != "Tất cả")
+                {
+                    <a href="/Admin/BookingHistory" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-x-circle"></i>
+                    </a>
+                }
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Empty State -->
+@if (!Model.Any())
+{
+    <div class="card border-0 shadow-sm">
+        <div class="card-body text-center py-5">
+            <i class="bi bi-inbox fs-1 text-muted mb-3 d-block"></i>
+            <h5 class="fw-bold text-muted mb-2">Không Tìm Thấy Dữ Liệu</h5>
+            <p class="text-muted mb-0">
+                Không có hồ sơ đặt phòng nào phù hợp với điều kiện tìm kiếm.
+            </p>
+        </div>
+    </div>
+}
+else
+{
+    <!-- Bookings Table -->
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width: 5%;">#</th>
+                        <th style="width: 22%;">Thông Tin Khách</th>
+                        <th style="width: 18%;">Phòng</th>
+                        <th>Chi Tiết Đặt Phòng</th>
+                        <th style="width: 12%;">Giá</th>
+                        <th style="width: 15%;">Trạng Thái</th>
+                        <th style="width: 10%;">Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        var index = 1;
+                    }
+                    @foreach (var detail in Model)
+                    {
+                        var order = detail.BookingOrder;
+                        var user = order.User;
+                        var room = detail.Room;
+                        var roomType = room.RoomType;
+                        var totalDays = (detail.CheckOut - detail.CheckIn).Days;
+                        if (totalDays < 1) totalDays = 1;
+
+                        // Status badge
+                        var statusBadge = order.Status switch
+                        {
+                            "Chờ xác nhận" => "warning",
+                            "Đã xác nhận" => "info",
+                            "Đã thanh toán" => "success",
+                            "Đã hủy" => "danger",
+                            _ => "secondary"
+                        };
+
+                        var statusText = order.Status switch
+                        {
+                            "Chờ xác nhận" => "⏳ Chờ xác nhận",
+                            "Đã xác nhận" => "✔️ Đã xác nhận",
+                            "Đã thanh toán" => "💳 Đã thanh toán",
+                            "Đã hủy" => "❌ Đã hủy",
+                            _ => order.Status
+                        };
+
+                        <tr class="@(order.Status == "Đã hủy" ? "table-danger" : "")">
+                            <!-- Index -->
+                            <td class="fw-bold text-muted">@index</td>
+
+                            <!-- Customer Info -->
+                            <td>
+                                <div class="mb-2">
+                                    <span class="badge bg-primary">@order.OrderCode</span>
+                                </div>
+                                <div class="mb-1">
+                                    <strong>@user.FullName</strong>
+                                </div>
+                                <small class="text-muted d-block">
+                                    <i class="bi bi-telephone me-1"></i>@user.Phone
+                                </small>
+                                <small class="text-muted d-block">
+                                    <i class="bi bi-envelope me-1"></i>@user.Email
+                                </small>
+                            </td>
+
+                            <!-- Room Info -->
+                            <td>
+                                <div class="mb-1">
+                                    <strong>@room.Name</strong>
+                                </div>
+                                <small class="text-muted">@roomType.Name</small>
+                                <br />
+                                <small>
+                                    <i class="bi bi-cash me-1"></i>
+                                    @roomType.PricePerNight.ToString("N0") VND/đêm
+                                </small>
+                            </td>
+
+                            <!-- Booking Details -->
+                            <td>
+                                <div class="mb-1">
+                                    <small>
+                                        <i class="bi bi-calendar-event me-1"></i>
+                                        <strong>Đặt:</strong> @order.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                                    </small>
+                                </div>
+                                <div class="mb-1">
+                                    <small>
+                                        <i class="bi bi-box-arrow-in me-1"></i>
+                                        <strong>Nhận:</strong> @detail.CheckIn.ToString("dd/MM/yyyy")
+                                    </small>
+                                </div>
+                                <div class="mb-1">
+                                    <small>
+                                        <i class="bi bi-box-arrow-out me-1"></i>
+                                        <strong>Trả:</strong> @detail.CheckOut.ToString("dd/MM/yyyy")
+                                    </small>
+                                </div>
+                                <div>
+                                    <small>
+                                        <i class="bi bi-hourglass me-1"></i>
+                                        <strong>Thời gian:</strong> @totalDays ngày
+                                    </small>
+                                </div>
+                            </td>
+
+                            <!-- Price -->
+                            <td>
+                                <div class="fs-6 fw-bold text-success">
+                                    @detail.TotalPrice.ToString("N0") VND
+                                </div>
+                                <small class="text-muted">
+                                    @totalDays đêm × @roomType.PricePerNight.ToString("N0")
+                                </small>
+                            </td>
+
+                            <!-- Status -->
+                            <td>
+                                <span class="badge bg-@statusBadge fs-6">
+                                    @statusText
+                                </span>
+
+                                <!-- Additional Info -->
+                                @if (order.ConfirmedAt.HasValue)
+                                {
+                                    <br />
+                                    <small class="text-muted d-block mt-2">
+                                        ✔️ @order.ConfirmedAt.Value.ToString("dd/MM/yyyy")
+                                    </small>
+                                }
+                                @if (order.PaidAt.HasValue)
+                                {
+                                    <small class="text-success d-block">
+                                        💳 @order.PaidAt.Value.ToString("dd/MM/yyyy")
+                                    </small>
+                                }
+                                @if (order.CancelledAt.HasValue)
+                                {
+                                    <small class="text-danger d-block">
+                                        ❌ @order.CancelledAt.Value.ToString("dd/MM/yyyy")
+                                    </small>
+                                }
+                            </td>
+
+                            <!-- Actions -->
+                            <td>
+                                <a asp-controller="Admin"
+                                   asp-action="InvoiceView"
+                                   asp-route-orderId="@order.Id"
+                                   class="btn btn-sm btn-outline-primary"
+                                   title="Xuất hóa đơn"
+                                   target="_blank">
+                                    <i class="bi bi-printer"></i>In Hóa Đơn
+                                </a>
+                            </td>
+                        </tr>
+                        index++;
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Table Footer Summary -->
+        <div class="card-footer bg-light">
+            <div class="row">
+                <div class="col-md-6">
+                    <small class="text-muted">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Hiển thị <strong>@Model.Count</strong> bản ghi
+                        @if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+                        {
+                            <text>| Tìm kiếm: "<strong>@ViewBag.SearchTerm</strong>"</text>
+                        }
+                    </small>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small class="text-success fw-bold">
+                        <i class="bi bi-cash-coin me-1"></i>
+                        Tổng doanh thu: <strong>@ViewBag.TotalRevenue.ToString("N0")</strong> VND
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Card -->
+    @if (Model.Any())
+    {
+        var paidCount = Model.Where(d => d.BookingOrder.Status == "Đã thanh toán").Count();
+        var confirmedCount = Model.Where(d => d.BookingOrder.Status == "Đã xác nhận").Count();
+        var pendingCount = Model.Where(d => d.BookingOrder.Status == "Chờ xác nhận").Count();
+        var cancelledCount = Model.Where(d => d.BookingOrder.Status == "Đã hủy").Count();
+
+        <div class="card border-0 bg-light mt-4">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3">📊 Thống Kê</h6>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <div class="fs-5 fw-bold text-warning">@pendingCount</div>
+                            <small class="text-muted">Chờ xác nhận</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <div class="fs-5 fw-bold text-info">@confirmedCount</div>
+                            <small class="text-muted">Đã xác nhận</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <div class="fs-5 fw-bold text-success">@paidCount</div>
+                            <small class="text-muted">Đã thanh toán</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <div class="fs-5 fw-bold text-danger">@cancelledCount</div>
+                            <small class="text-muted">Đã hủy</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+<style>
+    .page-header {
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+    .table-danger {
+        background-color: rgba(220, 53, 69, 0.1);
+    }
+
+    .form-select-sm, .form-control-sm {
+        font-size: 0.875rem;
+    }
+
+    @@media (max-width: 768px) {
+        .table
+
+    {
+        font-size: 0.85rem;
+    }
+
+    th, td {
+        padding: 0.5rem !important;
+    }
+
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .badge {
+        font-size: 0.7rem;
+    }
+
+    }
+</style>

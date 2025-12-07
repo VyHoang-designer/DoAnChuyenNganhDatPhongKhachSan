@@ -1,0 +1,407 @@
+﻿@{
+    ViewData["Title"] = "Phòng";
+}
+
+@model Presentation.Models.RoomViewModel
+
+<div class="container my-5">
+    <div class="row g-4">
+        <!-- ===== CỘT TRÁ TRÁI: BỘ LỌC CHÍNH ===== -->
+        <div class="col-lg-3">
+            <div class="bg-white rounded shadow-sm p-4 sticky-top" style="top: 20px;">
+                <h4 class="fw-bold mb-4">🔍 Tìm Kiếm Phòng</h4>
+
+                <form method="get" action="/Rooms" id="searchForm">
+                    <!-- Check-in Date -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">📅 Ngày Nhận Phòng</label>
+                        <input type="date" 
+                               id="CheckIn" 
+                               name="CheckIn" 
+                               class="form-control @(Model.CheckIn.HasValue && Model.CheckOut.HasValue && Model.CheckIn >= Model.CheckOut ? "is-invalid" : "")"
+                               value="@Model.CheckIn?.ToString("yyyy-MM-dd")"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                    </div>
+
+                    <!-- Check-out Date -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">📅 Ngày Trả Phòng</label>
+                        <input type="date" 
+                               id="CheckOut" 
+                               name="CheckOut" 
+                               class="form-control @(Model.CheckIn.HasValue && Model.CheckOut.HasValue && Model.CheckIn >= Model.CheckOut ? "is-invalid" : "")"
+                               value="@Model.CheckOut?.ToString("yyyy-MM-dd")" />
+                        @if (Model.CheckIn.HasValue && Model.CheckOut.HasValue && Model.CheckIn >= Model.CheckOut)
+                        {
+                            <div class="invalid-feedback d-block">
+                                ❌ Ngày trả phòng phải sau ngày nhận phòng
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Display Nights -->
+                    @if (Model.SearchHasDates)
+                    {
+                        <div class="alert alert-info mb-3">
+                            <strong>📍 Thời gian lưu trú:</strong> <br>
+                            <strong>@Model.GetNights()</strong> đêm
+                            <br>
+                            <small>@Model.CheckIn?.ToString("dd/MM/yyyy") → @Model.CheckOut?.ToString("dd/MM/yyyy")</small>
+                        </div>
+                    }
+
+                    <!-- Facilities Filter -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">🏨 Tiện Nghi</label>
+                        @foreach (var facility in Model.Facilities)
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" 
+                                       type="checkbox" 
+                                       name="Facilities" 
+                                       value="@facility.Id"
+                                       @(Model.SelectedFacilityIds.Contains(facility.Id) ? "checked" : "")
+                                       id="facility-@facility.Id" />
+                                <label class="form-check-label" for="facility-@facility.Id">
+                                    @facility.Name
+                                </label>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Guests Filter -->
+                    <div class="mb-4 p-3 border rounded bg-light">
+                        <label class="form-label fw-bold">👥 Số Khách</label>
+                        <input type="number" 
+                               name="Guests" 
+                               class="form-control" 
+                               min="1" 
+                               max="10"
+                               value="@Model.Guests" />
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-success w-100 fw-bold">
+                        🔍 Tìm Phòng
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ===== CỘT GIỮA: DANH SÁCH PHÒNG ===== -->
+        <div class="col-lg-6">
+            <!-- Header -->
+            <div class="mb-4">
+                <h2 class="fw-bold mb-2">Danh Sách Phòng</h2>
+                @if (Model.SearchHasDates && Model.Rooms.Any())
+                {
+                    <p class="text-muted">
+                        Hiện có <strong>@Model.Rooms.Count(r => Model.IsRoomAvailable(r.Id))</strong> 
+                        / <strong>@Model.Rooms.Count</strong> phòng trống
+                    </p>
+                }
+            </div>
+
+            <!-- Empty State -->
+            @if (Model.Rooms == null || !Model.Rooms.Any())
+            {
+                <div class="alert alert-info text-center py-5">
+                    <h5>😔 Không Tìm Thấy Phòng Phù Hợp</h5>
+                    <p class="text-muted mb-0">Vui lòng thử lại với tiêu chí khác</p>
+                </div>
+            }
+            else
+            {
+                <!-- ✅ FIX: Không dùng ?? operator, chỉ foreach -->
+                @foreach (var room in Model.Rooms)
+                {
+                    var isAvailable = Model.IsRoomAvailable(room.Id);
+                    var imageUrl = room.ImageUrl;
+                    var nights = Model.GetNights();
+                    var totalPrice = Model.GetTotalPrice(room.RoomType.PricePerNight);
+                    
+                    <div class="card mb-4 shadow-sm @(!isAvailable ? "border-danger border-2" : "")">
+                        <div class="row g-0 h-100">
+                            <!-- Image Column -->
+                            <div class="col-md-4">
+                                <div style="position: relative; height: 100%; min-height: 200px;">
+                                    <img src="@imageUrl" 
+                                         class="img-fluid w-100 h-100" 
+                                         style="object-fit: cover;" 
+                                         alt="@room.Name"
+                                         loading="lazy" />
+                                    
+                                    @if (!isAvailable)
+                                    {
+                                        <div class="position-absolute top-50 start-50 translate-middle bg-dark bg-opacity-75 px-3 py-2 rounded text-white fw-bold">
+                                            ❌ ĐANG HẾT PHÒNG
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-5">
+                                <div class="card-body d-flex flex-column justify-content-between h-100">
+                                    <!-- Room Name & Type -->
+                                    <div>
+                                        <h5 class="card-title fw-bold mb-1">@room.Name</h5>
+                                        <p class="text-muted mb-2">
+                                            <small>@room.RoomType.Name</small>
+                                        </p>
+
+                                        <!-- Max Guests -->
+                                        <p class="mb-2">
+                                            <span class="fw-bold">👥 Khách:</span> @room.RoomType.MaxGuests người
+                                        </p>
+
+                                        <!-- Features -->
+                                        @if (room.RoomType.RoomFeatures.Any())
+                                        {
+                                            <div class="mb-2">
+                                                <span class="fw-bold small">⭐ Đặc Điểm:</span>
+                                                <br>
+                                                @foreach (var feature in room.RoomType.RoomFeatures.Take(3))
+                                                {
+                                                    <span class="badge bg-primary me-1 mt-1">@feature.Feature.Name</span>
+                                                }
+                                                @if (room.RoomType.RoomFeatures.Count > 3)
+                                                {
+                                                    <span class="badge bg-secondary mt-1">+@(room.RoomType.RoomFeatures.Count - 3)</span>
+                                                }
+                                            </div>
+                                        }
+
+                                        <!-- Facilities -->
+                                        @if (room.RoomType.RoomFacilities.Any())
+                                        {
+                                            <div>
+                                                <span class="fw-bold small">🔧 Tiện Nghi:</span>
+                                                <br>
+                                                @foreach (var facility in room.RoomType.RoomFacilities.Take(3))
+                                                {
+                                                    <span class="badge bg-info me-1 mt-1">@facility.Facility.Name</span>
+                                                }
+                                                @if (room.RoomType.RoomFacilities.Count > 3)
+                                                {
+                                                    <span class="badge bg-secondary mt-1">+@(room.RoomType.RoomFacilities.Count - 3)</span>
+                                                }
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Price & Action Column -->
+                            <div class="col-md-3 bg-light d-flex flex-column justify-content-between p-3">
+                                <!-- Price Info -->
+                                <div>
+                                    <div class="mb-2">
+                                        <div class="text-muted small">Giá mỗi đêm</div>
+                                        <div class="h5 fw-bold text-success">
+                                            @room.RoomType.PricePerNight.ToString("N0") VND
+                                        </div>
+                                    </div>
+
+                                    @if (Model.SearchHasDates)
+                                    {
+                                        <div class="p-2 bg-warning bg-opacity-25 rounded small">
+                                            <strong>Tổng:</strong> @totalPrice.ToString("N0") VND
+                                            <br>
+                                            <span class="text-muted">(@nights đêm)</span>
+                                        </div>
+                                    }
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="mt-3">
+                                    @if (!isAvailable)
+                                    {
+                                        <button type="button" class="btn btn-secondary w-100 mb-2" disabled>
+                                            ❌ Đã Đặt
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        var ci = Model.CheckIn?.ToString("yyyy-MM-dd") ?? "";
+                                        var co = Model.CheckOut?.ToString("yyyy-MM-dd") ?? "";
+                                        var g = Model.Guests;
+
+                                        @if (User.Identity.IsAuthenticated)
+                                        {
+                                            <a href="/Booking/AddToCart?roomId=@room.Id&checkIn=@ci&checkOut=@co&guests=@g"
+                                               class="btn btn-success w-100 mb-2 fw-bold">
+                                                Đặt Ngay
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <button type="button" class="btn btn-success w-100 mb-2 fw-bold" onclick="showLoginAlert()">
+                                                Đặt ngay
+                                            </button>
+                                        }
+                                    }
+
+                                    <a href="/Details/@room.Id" class="btn btn-outline-primary w-100 btn-sm">
+                                        Chi Tiết
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+
+        <!-- ===== CỘT PHẢI: BỘ LỌC TỪ KHÓA ===== -->
+        <div class="col-lg-3">
+            <div class="bg-white rounded shadow-sm p-4 sticky-top" style="top: 20px;">
+                <h5 class="fw-bold mb-4">Tìm Nhanh</h5>
+
+                <form method="get" action="/Rooms" id="quickSearchForm">
+                    <!-- Room Name Search -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Tên Phòng</label>
+                        <input type="text" 
+                               name="RoomName" 
+                               class="form-control form-control-sm" 
+                               placeholder="VD: 101, 202..."
+                               value="@Model.RoomName" />
+                    </div>
+
+                    <!-- Room Status Filter -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">Trạng Thái</label>
+                        <select name="RoomStatus" class="form-select form-select-sm">
+                            <option value="">-- Tất Cả --</option>
+                            <option value="Trống" selected=@(Model.RoomStatus == "Trống" ? "selected" : "")>✅ Trống</option>
+                            <option value="Đã đặt"selected=@(Model.RoomStatus == "Đã đặt" ? "selected" : "")>❌ Đã Đặt</option>
+                        </select>
+                    </div>
+
+                    <!-- Hidden Fields (Preserve Filters) -->
+                    @if (Model.CheckIn.HasValue)
+                    {
+                        <input type="hidden" name="CheckIn" value="@Model.CheckIn?.ToString("yyyy-MM-dd")" />
+                    }
+                    @if (Model.CheckOut.HasValue)
+                    {
+                        <input type="hidden" name="CheckOut" value="@Model.CheckOut?.ToString("yyyy-MM-dd")" />
+                    }
+                    @if (Model.Guests > 0)
+                    {
+                        <input type="hidden" name="Guests" value="@Model.Guests" />
+                    }
+                    @foreach (var facId in Model.SelectedFacilityIds)
+                    {
+                        <input type="hidden" name="Facilities" value="@facId" />
+                    }
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary w-100 btn-sm fw-bold">
+                        Tìm Nhanh
+                    </button>
+                </form>
+
+                <!-- Filter Reset -->
+                <hr>
+                <a href="/Rooms" class="btn btn-outline-secondary w-100 btn-sm">
+                    🔄 Xóa Lọc
+                </a>
+                @if (User.Identity.IsAuthenticated && Model.HasCartItems)
+                {
+                    <a href="/Booking/ViewCart" class="btn btn-warning w-100 mt-3 btn-sm fw-bold">
+                        🛒 Về giỏ hàng
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== STYLES ===== -->
+<style>
+    .sticky-top {
+        z-index: 10;
+    }
+
+    .card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover:not(.border-danger) {
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .badge {
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .col-lg-3 {
+            position: relative;
+        }
+
+        .sticky-top {
+            position: static !important;
+            margin-bottom: 1rem;
+        }
+    }
+</style>
+
+<!-- ===== SCRIPTS ===== -->
+@section Scripts {
+    <script>
+        function showLoginAlert() {
+           const userConfirm = confirm('❌ Vui lòng đăng nhập để đặt phòng!\n\nNhấn "OK" để đăng nhập'); 
+            if (userConfirm) {
+                const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+                loginModal.show();
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const checkInEl = document.getElementById("CheckIn");
+            const checkOutEl = document.getElementById("CheckOut");
+            const form = document.getElementById("searchForm");
+
+            // Set minimum date to today
+            checkInEl.min = new Date().toISOString().split('T')[0];
+
+            // Update CheckOut minimum date
+            checkInEl.addEventListener("change", function () {
+                if (checkInEl.value) {
+                    const minDate = new Date(checkInEl.value);
+                    minDate.setDate(minDate.getDate() + 1);
+                    checkOutEl.min = minDate.toISOString().split('T')[0];
+
+                    // Reset CheckOut if it's before new min
+                    if (checkOutEl.value && new Date(checkOutEl.value) <= new Date(checkInEl.value)) {
+                        checkOutEl.value = minDate.toISOString().split('T')[0];
+                    }
+                }
+            });
+
+            // Prevent form submission if dates invalid
+            form.addEventListener("submit", function (e) {
+                if (!checkInEl.value || !checkOutEl.value) {
+                    e.preventDefault();
+                    alert("⚠️ Vui lòng chọn ngày nhận và trả phòng!");
+                    return false;
+                }
+
+                const ci = new Date(checkInEl.value);
+                const co = new Date(checkOutEl.value);
+
+                if (ci >= co) {
+                    e.preventDefault();
+                    alert("⚠️ Ngày trả phòng phải sau ngày nhận phòng!");
+                    return false;
+                }
+            });
+        });
+    </script>
+}

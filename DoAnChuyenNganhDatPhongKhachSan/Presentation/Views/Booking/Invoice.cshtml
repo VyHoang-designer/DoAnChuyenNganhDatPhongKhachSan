@@ -1,0 +1,229 @@
+﻿@model Presentation.Models.BookingViewModel
+@using Domain.Enums
+
+@{
+    ViewData["Title"] = "Hóa Đơn Đặt Phòng";
+    var order = Model.BookingOrder;
+    var validDetails = order.BookingDetails.Where(d => d.Status != BookingDetailStatus.Cancelled).ToList();
+    var orderTotal = validDetails.Sum(d => d.TotalPrice);
+    var details = order?.BookingDetails ?? new List<Domain.Entities.BookingDetail>();
+}
+
+<div class="container my-5">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-success">✓ ĐẶT PHÒNG THÀNH CÔNG</h2>
+        <span class="badge bg-@(order?.Status switch {
+            "Đã hủy" => "danger",
+            "Đã xác nhận" => "primary",
+            "Đã thanh toán" => "success",
+            _ => "warning text-dark"
+        }) fs-6">@order?.Status</span>
+    </div>
+
+    <!-- Alerts -->
+    @if (TempData["CancelSuccess"] != null)
+    {
+        <div class="alert alert-warning alert-dismissible fade show">
+            @TempData["CancelSuccess"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["CancelError"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["CancelError"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- Left: Order Info & Details -->
+        <div class="col-lg-8">
+            <!-- Order Summary Card -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light border-bottom">
+                    <h5 class="fw-bold mb-0">📋 Thông Tin Đơn</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <p class="mb-1"><strong>Mã Đơn:</strong></p>
+                            <p class="text-monospace bg-light p-2 rounded">@order?.OrderCode</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <p class="mb-1"><strong>Ngày Tạo:</strong></p>
+                            <p>@order?.CreatedAt.ToString("dd/MM/yyyy HH:mm")</p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <p class="mb-1"><strong>📅 Check-in:</strong></p>
+                            <p class="fs-5 fw-bold text-primary">@order?.CheckIn.ToString("dddd, dd/MM/yyyy")</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <p class="mb-1"><strong>📅 Check-out:</strong></p>
+                            <p class="fs-5 fw-bold text-primary">@order?.CheckOut.ToString("dddd, dd/MM/yyyy")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Room Details Table -->
+            @if (details.Any())
+            {
+                <div class="card shadow-sm">
+                    <div class="card-header bg-light border-bottom">
+                        <h5 class="fw-bold mb-0">🛏️ Chi Tiết Phòng (@details.Count)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Phòng</th>
+                                        <th>Loại</th>
+                                        <th>Check-in</th>
+                                        <th>Check-out</th>
+                                        <th>Đêm</th>
+                                        <th class="text-end">Giá/Đêm</th>
+                                        <th class="text-end">Tổng</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var detail in details)
+                                    {
+                                        var nights = (detail.CheckOut.Date - detail.CheckIn.Date).Days;
+                                        <tr>
+                                            <td>
+                                                <strong>@detail.Room?.Name</strong>
+                                                <br>
+                                                <span class="badge bg-@(detail.Status == BookingDetailStatus.Confirmed ? "success" :
+                                                                         detail.Status == BookingDetailStatus.Cancelled ? "danger" :
+                                                                         "warning text-dark")">
+                                                    @detail.Status
+                                                </span>
+                                            </td>
+                                            <td>@detail.Room?.RoomType?.Name</td>
+                                            <td>@detail.CheckIn.ToString("dd/MM")</td>
+                                            <td>@detail.CheckOut.ToString("dd/MM")</td>
+                                            <td>@nights</td>
+                                            <td class="text-end">@detail.Price.ToString("N0")</td>
+                                            <td class="text-end fw-bold text-success">@detail.TotalPrice.ToString("N0") VND</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <tfoot class="table-light">
+                                    <tr>
+                                        <th colspan="6" class="text-end">TỔNG THANH TOÁN:</th>
+                                        <th class="text-end text-success">
+                                            <span class="fs-5">@orderTotal.ToString("N0") VND</span>
+                                        </th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Actions -->
+            <div class="d-flex gap-2 mt-4">
+                @if (order?.Status != "Đã hủy")
+                {
+                    <form method="post" action="/Booking/Cancel" class="flex-grow-1">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="bookingId" value="@order?.Id" />
+                        <button type="submit" class="btn btn-outline-danger w-100"
+                                onclick="return confirm('Bạn chắc chắn muốn hủy đơn này?')">
+                            ✕ Hủy Đặt Phòng
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <button class="btn btn-secondary flex-grow-1" disabled>
+                        ✕ Đã Hủy
+                    </button>
+                }
+
+                <a href="/Booking/MyBookings" class="btn btn-outline-primary">
+                    📚 Đơn Của Tôi
+                </a>
+                <a href="/Rooms" class="btn btn-outline-secondary">
+                    🔍 Tìm Phòng Khác
+                </a>
+            </div>
+        </div>
+
+        <!-- Right: Sidebar Summary -->
+        <div class="col-lg-4">
+            <!-- User Info -->
+            <div class="card shadow-sm mb-3">
+                <div class="card-header bg-light">
+                    <h5 class="fw-bold mb-0">👤 Thông Tin Khách</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-2">
+                        <strong>Tên:</strong><br>
+                        @Model.User?.FullName
+                    </p>
+                    <p class="mb-2">
+                        <strong>Email:</strong><br>
+                        @Model.User?.Email
+                    </p>
+                    <p class="mb-0">
+                        <strong>SĐT:</strong><br>
+                        @Model.User?.Phone
+                    </p>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="card shadow-sm mb-3">
+                <div class="card-header bg-light">
+                    <h5 class="fw-bold mb-0">📊 Tóm Tắt Đơn</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <p class="text-muted mb-1">Số Phòng:</p>
+                        <p class="fs-5 fw-bold">@details.Count phòng</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <p class="text-muted mb-1">Tổng Đêm:</p>
+                        <p class="fs-5 fw-bold">@Model.Nights đêm</p>
+                    </div>
+
+                    <div class="p-3 bg-light rounded mb-3">
+                        <p class="text-muted mb-1">Tổng Tiền:</p>
+                        <p class="fs-4 fw-bold text-success mb-0">@orderTotal.ToString("N0") VND</p>
+                    </div>
+
+                    <div>
+                        <p class="text-muted small mb-2">Trạng Thái:</p>
+                        <span class="badge bg-@(order?.Status switch {
+                            "Đã hủy" => "danger",
+                            "Đã xác nhận" => "primary",
+                            "Đã thanh toán" => "success",
+                            _ => "warning"
+                        }) w-100 text-center py-2">
+                            @order?.Status
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <a href="/" class="btn btn-outline-secondary w-100 mb-2">
+                🏠 Trang Chủ
+            </a>
+            <a href="/Rooms" class="btn btn-outline-primary w-100">
+                🔍 Tìm Phòng
+            </a>
+        </div>
+    </div>
+</div>

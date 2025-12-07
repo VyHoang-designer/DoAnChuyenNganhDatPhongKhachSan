@@ -1,0 +1,209 @@
+﻿@model List<Domain.Entities.Room>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var allRoomTypes = ViewBag.AllRoomTypes as List<Domain.Entities.RoomType>;
+}
+
+<div class="admin-page-header">
+    <h2 class="fw-bold mb-4">Quản Lý Phòng</h2>
+</div>
+
+<div class="admin-content">
+    <div class="bg-white rounded shadow-sm p-3">
+        <div class="d-flex justify-content-end mb-3">
+            <button type="button"
+                    class="btn btn-dark mb-0 btn-add-room"
+                    data-bs-toggle="modal"
+                    data-bs-target="#fixModal">
+                <i class="bi bi-plus-lg me-2"></i>Thêm phòng mới
+            </button>
+        </div>
+        <table class="table align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Tên phòng</th>
+                    <th>Loại phòng</th>
+                    <th>Giá/đêm</th>
+                    <th>Số khách tối đa</th>
+                    <th>Trạng thái</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            Chưa có phòng nào.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    var index = 1;
+                    foreach (var room in Model)
+                    {
+                        <tr class="@(index % 2 == 0 ? "bg-light" : "")">
+                            <td>@index</td>
+                            <td>@room.Name</td>
+                            <td>@room.RoomType?.Name</td>
+                            <td>@room.RoomType?.PricePerNight.ToString("N0") vnd</td>
+                            <td>@room.RoomType?.MaxGuests</td>
+                            <td>
+                                <form asp-controller="Admin"
+                                      asp-action="ToggleRoomStatus"
+                                      method="post"
+                                      class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@room.Id" />
+                                    <button type="submit"
+                                            class="btn btn-sm @(room.IsActive ? "btn-outline-danger" : "btn-outline-success")"
+                                            onclick="return confirm('Bạn có chắc muốn đổi trạng thái phòng này?');">
+                                        @(room.IsActive ? "Hoạt động" : "Khóa")
+                                    </button>
+                                </form>
+                            </td>
+                            <td>
+                                <button type="button"
+                                        class="btn btn-sm btn-primary me-2 btn-edit-room"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#fixModal"
+                                        data-id="@room.Id"
+                                        data-name="@room.Name"
+                                        data-status="@room.Status"
+                                        data-roomtypeid="@room.RoomTypeId"
+                                        data-imageurl="@room.ImageUrl">
+                                    Sửa
+                                </button>
+                                <form asp-controller="Admin"
+                                      asp-action="DeleteRoom"
+                                      asp-route-id="@room.Id"
+                                      method="post"
+                                      class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Bạn có chắc chắn muốn xoá phòng này?');">
+                                        Xoá
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        index++;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Sửa/Thêm -->
+<div class="modal fade" id="fixModal" tabindex="-1" aria-labelledby="fixModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <form id="roomForm"
+                  asp-controller="Admin"
+                  asp-action="EditRoom"
+                  method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" id="editRoomId" name="RoomId" />
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="fixModalLabel"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Tên phòng</label>
+                            <input id="editRoomName" name="RoomName" type="text" class="form-control" required />
+                            <label class="form-label mt-2">Loại phòng</label>
+                            <select id="editRoomTypeId" name="RoomTypeId" class="form-select">
+                                @foreach (var rt in allRoomTypes)
+                                {
+                                    <option value="@rt.Id">@rt.Name</option>
+                                }
+                            </select>
+                            <label class="form-label mt-2">URL Ảnh (phòng)</label>
+                            <input id="editRoomImageUrl" name="ImageUrl" type="text" class="form-control" placeholder="Link hình phòng" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Trạng thái</label>
+                            <select id="editRoomStatus" name="Status" class="form-select">
+                                <option value="Trống">Trống</option>
+                                <option value="Đã đặt">Đã đặt</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-dark px-4">Lưu thay đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const editButtons = document.querySelectorAll(".btn-edit-room");
+            const addButton = document.querySelector(".btn-add-room");
+            const form = document.getElementById("roomForm");
+            const modalTitle = document.getElementById("fixModalLabel");
+            const roomTypeSelect = document.getElementById("editRoomTypeId");
+
+            // EDIT
+            editButtons.forEach(btn => {
+                btn.addEventListener("click", function () {
+                    const id = this.dataset.id;
+                    const name = this.dataset.name;
+                    const status = this.dataset.status;
+                    const roomTypeId = this.dataset.roomtypeid;
+                    const imageUrl = this.dataset.imageurl;
+
+                    document.getElementById("editRoomId").value = id;
+                    document.getElementById("editRoomName").value = name || "";
+                    document.getElementById("editRoomStatus").value = status;
+                    document.getElementById("editRoomImageUrl").value = imageUrl || "";
+
+                    if (roomTypeId) roomTypeSelect.value = roomTypeId;
+
+                    form.setAttribute("action", "@Url.Action("EditRoom", "Admin")");
+                    modalTitle.innerHTML = '<i class="bi bi-door-open me-2"></i>Cập nhật phòng';
+                });
+            });
+
+            // ADD
+            if (addButton) {
+                addButton.addEventListener("click", function () {
+                    document.getElementById("editRoomId").value = 0;
+                    document.getElementById("editRoomName").value = "";
+                    document.getElementById("editRoomStatus").value = "Trống";
+                    document.getElementById("editRoomImageUrl").value = "";
+                    if (roomTypeSelect.options.length > 0) {
+                        roomTypeSelect.selectedIndex = 0;
+                    }
+                    form.setAttribute("action", "@Url.Action("CreateRoom", "Admin")");
+                    modalTitle.innerHTML = '<i class="bi bi-door-open me-2"></i>Thêm phòng mới';
+                });
+            }
+        });
+    </script>
+}
+
+@if (TempData["EditError"] != null)
+{
+    <script>
+        alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["EditError"])));
+    </script>
+}
+
+@if (TempData["EditSuccess"] != null)
+{
+    <script>
+        alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["EditSuccess"])));
+    </script>
+}

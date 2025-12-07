@@ -1,0 +1,63 @@
+﻿@model Presentation.Models.BookingViewModel
+
+@{
+    ViewData["Title"] = "Giỏ Hàng";
+}
+
+<div class="container my-5">
+    <h2 class="fw-bold mb-4">🛒 Giỏ Hàng Đặt Phòng</h2>
+
+    @if (!Model.CartItems.Any())
+    {
+        <div class="alert alert-info text-center py-5">
+            <h5>😕 Giỏ Hàng Trống</h5>
+            <a href="/Rooms" class="btn btn-primary mt-3">Tìm Phòng</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <!-- Cart Items -->
+            <div class="col-lg-8">
+                @foreach (var item in Model.CartItems)
+                {
+                    <div class="card mb-3 shadow-sm">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h5 class="fw-bold">@item.RoomName</h5>
+                                    <p class="text-muted">@item.RoomTypeName</p>
+                                    <p>📅 @item.CheckIn.ToString("dd/MM/yyyy") → @item.CheckOut.ToString("dd/MM/yyyy")</p>
+                                    <p><strong>💰 @item.TotalPrice.ToString("N0") VND</strong> (@item.Nights đêm)</p>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <form method="post" action="/Booking/RemoveFromCart">
+                                        <input type="hidden" name="roomId" value="@item.RoomId" />
+                                        <input type="hidden" name="checkIn" value="@item.CheckIn.ToString("yyyy-MM-dd")" />
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">✕ Xóa</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Summary -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-3">📊 Tóm Tắt</h5>
+                        <p>Số Phòng: <strong>@Model.CartTotalRooms</strong></p>
+                        <p class="fs-5 text-success fw-bold mb-3">Tổng: @Model.CartTotalPrice.ToString("N0") VND</p>
+                        <form method="post" action="/Booking/Checkout">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-success w-100 fw-bold mb-2">✓ Xác Nhận</button>
+                        </form>
+                        <a href="/Rooms" class="btn btn-outline-primary w-100">+ Thêm Phòng</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

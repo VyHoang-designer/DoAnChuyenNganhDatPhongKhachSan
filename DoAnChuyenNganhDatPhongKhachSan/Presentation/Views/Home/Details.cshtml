@@ -1,0 +1,80 @@
+﻿@model Domain.Entities.Room
+
+<div class="container my-5">
+	<h1 class="fw-bold mb-3">CHI TIẾT PHÒNG @Model.Name</h1>
+	<div class="row">
+		<div class="col-md-6">
+			<img src="@Model.RoomImages?.FirstOrDefault()?.ImageUrl ?? " 
+			/images/placeholder.png"" class="img-fluid rounded mb-3" alt="Ảnh phòng" />
+		</div>
+		<div class="col-md-6">
+			<div class="bg-white rounded shadow-sm p-4">
+				<h3 class="fw-bold mb-3">@Model.Name</h3>
+				<div class="mb-1">
+					<span class="fw-bold">Cơ Sở</span>:
+					@foreach (var f in Model.RoomType.RoomFeatures)
+					{
+						<span class="badge bg-light text-dark ms-1">@f.Feature.Name</span>
+					}
+				</div>
+				<div class="mb-1">
+					<span class="fw-bold">Tiện Nghi</span>:
+					@foreach (var f in Model.RoomType.RoomFacilities)
+					{
+						<span class="badge bg-light text-dark ms-1">@f.Facility.Name</span>
+					}
+				</div>
+				<div class="fs-5 mb-2 text-muted">
+					<i class="bi bi-currency-exchange"></i>
+					@Model.RoomType.PricePerNight.ToString("N0") vnd mỗi đêm
+				</div>
+				<div class="mb-2"><b>Loại phòng:</b> @Model.RoomType.Name</div>
+				<div class="mb-2"><b>Trạng thái:</b> @Model.Status</div>
+				<div><b>Mô tả:</b> @Model.RoomType.Description</div>
+			</div>
+	</div>
+        <!-- ĐÁNH GIÁ & XẾP HẠNG -->
+        <div class="row mt-5">
+            <div class="col-md-8">
+                <h4 class="fw-bold mb-3">Đánh giá &amp; Xếp hạng</h4>
+
+                @if (Model.RoomType.RatingReviews == null || !Model.RoomType.RatingReviews.Any())
+                {
+                    <p class="text-muted">Chưa có đánh giá nào cho loại phòng này.</p>
+                }
+                else
+                {
+                    @foreach (var review in Model.RoomType.RatingReviews.OrderByDescending(r => r.CreatedAt))
+                    {
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center mb-1">
+                                <img src="https://tse2.mm.bing.net/th/id/OIP.qfWsGwDe5UPIKd5_aSf4PQHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" class="rounded-circle me-2" style="width:44px;height:44px;">
+                                <div>
+                                    <div class="fw-semibold">@review.User.FullName</div>
+                                    <small class="text-muted">@review.CreatedAt.ToString("dd-MM-yyyy")</small>
+                                </div>
+                            </div>
+
+                            <div class="mb-1">
+                                @review.Comment
+                            </div>
+
+                            <div>
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= review.Stars)
+                                    {
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-star text-warning"></i>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+</div>

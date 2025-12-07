@@ -1,0 +1,428 @@
+﻿@{
+    var site = ViewBag.SiteSetting as Domain.Entities.SiteSetting;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewData["Title"] - Luxury Hotel</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-2" href="/">Lux Hotel</a>
+
+            <!-- Hamburger Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar Content -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Rooms">Phòng</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Facilities">Tiện Nghi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Contacts">Liên Hệ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/About">Giới Thiệu</a></li>
+                </ul>
+
+                <!-- Alerts -->
+                @if (TempData["LoginError"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @TempData["LoginError"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+                    </div>
+                }
+
+                @if (TempData["LoginSuccess"] != null)
+                {
+                    <div id="autoCloseAlert" class="alert alert-primary alert-dismissible fade show" role="alert">
+                        @TempData["LoginSuccess"]
+                    </div>
+                    <script>
+                        setTimeout(function () {
+                            var alert = document.getElementById('autoCloseAlert');
+                            if (alert) {
+                                alert.classList.remove('show');
+                                alert.classList.add('hide');
+                                setTimeout(function () { alert.remove(); }, 300);
+                            }
+                        }, 3000);
+                    </script>
+                }
+
+                @if (TempData["ContactSuccess"] != null)
+                {
+                    <div id="autoCloseAlert" class="alert alert-primary alert-dismissible fade show" role="alert">
+                        @TempData["ContactSuccess"]
+                    </div>
+                    <script>
+                        setTimeout(function () {
+                            var alert = document.getElementById('autoCloseAlert');
+                            if (alert) {
+                                alert.classList.remove('show');
+                                alert.classList.add('hide');
+                                setTimeout(function () { alert.remove(); }, 300);
+                            }
+                        }, 3000);
+                    </script>
+                }
+
+                <!-- Auth Section -->
+                <div class="d-flex gap-2 align-items-center ms-auto">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <!-- ✅ FIX: Dropdown User Menu -->
+                        <div class="dropdown">
+                            <button class="btn btn-dark dropdown-toggle d-flex align-items-center"
+                                    type="button"
+                                    id="userDropdown"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                <img src="https://cdn1.iconfinder.com/data/icons/flat-mate/30/Basic_user_account_person_avatar-512.png"
+                                     class="rounded-circle me-2"
+                                     style="width: 32px; height: 32px; object-fit: cover;"
+                                     alt="User Avatar" />
+                                <span class="d-none d-md-inline">@User.Identity.Name</span>
+                            </button>
+
+                            <!-- ✅ Dropdown Menu -->
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li>
+                                    <h6 class="dropdown-header">
+                                        @User.Identity.Name
+                                    </h6>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" href="/Account/Profile">
+                                        <i class="bi bi-person me-2"></i>Thông Tin Cá Nhân
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="/Booking/MyBookings">
+                                        <i class="bi bi-calendar-check me-2"></i>Phòng Đặt
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form method="post" action="/Account/Logout" class="m-0 p-0">
+                                        <button type="submit" class="dropdown-item">
+                                            <i class="bi bi-box-arrow-right me-2"></i>Đăng Xuất
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            Đăng Nhập
+                        </button>
+                        <a class="btn btn-primary" href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#registerModal">
+                            Đăng Ký
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="border-top text-center text-muted py-3 small">
+        &copy; @DateTime.Now.Year - @(string.IsNullOrWhiteSpace(site?.SiteTitle) ? "Lux Hotel" : site!.SiteTitle)
+    </footer>
+
+    <div class="container mt-4 mb-5">
+        <div class="row align-items-start">
+            <!-- Column 1: Hotel Info -->
+            <div class="col-md-4 mb-4">
+                <h4 class="fw-bold mb-2">
+                    @(string.IsNullOrWhiteSpace(site?.SiteTitle) ? "Lux Hotel" : site!.SiteTitle)
+                </h4>
+                <div style="font-size: 1.01rem;">
+                    @(
+                                        string.IsNullOrWhiteSpace(site?.Introduction)
+                                        ? "Khách sạn Lux hotel là một trong những khách sạn được lựa chọn hàng đầu tại Việt Nam, với vị trí đắc địa, tiện nghi hiện đại và dịch vụ ưa thích phù hợp cho những người đi công tác cũng như du lịch nghỉ dưỡng."
+                                        : site!.Introduction
+                                        )
+                </div>
+            </div>
+
+            <!-- Column 2: Links -->
+            <div class="col-md-4 mb-4">
+                <h4 class="fw-bold mb-2">Liên Kết</h4>
+                <ul class="list-unstyled ms-2">
+                    <li><a class="text-decoration-none text-dark hover-link" href="/">Trang Chủ</a></li>
+                    <li><a class="text-decoration-none text-dark hover-link" href="/Rooms">Phòng</a></li>
+                    <li><a class="text-decoration-none text-dark hover-link" href="/Facilities">Tiện Nghi</a></li>
+                    <li><a class="text-decoration-none text-dark hover-link" href="/Contacts">Liên Hệ</a></li>
+                    <li><a class="text-decoration-none text-dark hover-link" href="/About">Giới Thiệu</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Social & Contact -->
+            <div class="col-md-4 mb-4">
+                <div class="footer-social-contact">
+                    <h4 class="fw-bold mb-3">Theo Dõi Chúng Tôi</h4>
+
+                    <!-- Social Links -->
+                    <div class="d-flex justify-content-start align-items-center flex-wrap gap-3 mb-3">
+                        @if (!string.IsNullOrWhiteSpace(site?.FacebookUrl))
+                        {
+                            <a href="@site.FacebookUrl" target="_blank" rel="noopener" class="text-decoration-none text-dark">
+                                <i class="bi bi-facebook fs-5"></i>
+                            </a>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(site?.InstagramUrl))
+                        {
+                            <a href="@site.InstagramUrl" target="_blank" rel="noopener" class="text-decoration-none text-dark">
+                                <i class="bi bi-instagram fs-5"></i>
+                            </a>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(site?.TwitterUrl))
+                        {
+                            <a href="@site.TwitterUrl" target="_blank" rel="noopener" class="text-decoration-none text-dark">
+                                <i class="bi bi-twitter-x fs-5"></i>
+                            </a>
+                        }
+                        @if (string.IsNullOrWhiteSpace(site?.FacebookUrl)
+                                                && string.IsNullOrWhiteSpace(site?.InstagramUrl)
+                                                && string.IsNullOrWhiteSpace(site?.TwitterUrl))
+                        {
+                            <span class="text-muted small">Chưa cấu hình</span>
+                        }
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="footer-contact-lines">
+                        @if (!string.IsNullOrWhiteSpace(site?.Phone1))
+                        {
+                            <div class="mb-2">
+                                <i class="bi bi-telephone me-2"></i>
+                                <span>@site.Phone1</span>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(site?.Phone2))
+                        {
+                            <div class="mb-2">
+                                <i class="bi bi-telephone me-2"></i>
+                                <span>@site.Phone2</span>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(site?.Email))
+                        {
+                            <div class="mb-2">
+                                <i class="bi bi-envelope me-2"></i>
+                                <span>@site.Email</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <form method="post" enctype="multipart/form-data" action="/Account/Register">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@($"{Context.Request.Path}{Context.Request.QueryString}")" />
+
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="registerModalLabel">
+                            <i class="bi bi-person-lines-fill me-2"></i>Khách Hàng Đăng Ký
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Họ và Tên</label>
+                                <input name="FullName" type="text" class="form-control" required />
+
+                                <label class="form-label mt-2">Số Điện Thoại</label>
+                                <input name="Phone" type="text" class="form-control" required />
+
+                                <label class="form-label mt-2">Địa Chỉ</label>
+                                <textarea name="Address" class="form-control"></textarea>
+
+                                <label class="form-label mt-2">Mã Tỉnh</label>
+                                <input name="ProvinceCode" type="text" class="form-control" />
+
+                                <label class="form-label mt-2">Mật Khẩu</label>
+                                <input name="Password" type="password" class="form-control" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input name="Email" type="email" class="form-control" required />
+
+                                <label class="form-label mt-2">URL Ảnh Đại Diện</label>
+                                <input name="ImageUrl" type="url" class="form-control" placeholder="Gắn link hình trên trình duyệt" />
+
+                                <label class="form-label mt-2">Ngày Sinh</label>
+                                <input name="Birthday" type="date" class="form-control" />
+
+                                <label class="form-label mt-2">Nhập Lại Mật Khẩu</label>
+                                <input name="ConfirmPassword" type="password" class="form-control" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Huỷ</button>
+                        <button type="submit" class="btn btn-dark px-4">ĐĂNG KÝ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["RegisterError"] != null)
+    {
+        <script>
+            alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["RegisterError"])));
+            var registerModal = new bootstrap.Modal(document.getElementById('registerModal'));
+            registerModal.show();
+        </script>
+    }
+
+    @if (TempData["RegisterSuccess"] != null)
+    {
+        <script>
+            alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["RegisterSuccess"])));
+            var registerModal = new bootstrap.Modal(document.getElementById('registerModal'));
+            registerModal.show();
+        </script>
+    }
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form method="post" action="/Account/Login">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@($"{Context.Request.Path}{Context.Request.QueryString}")" />
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="loginModalLabel">
+                            <i class="bi bi-person-circle me-2"></i>Khách Hàng Đăng Nhập
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Email / SĐT</label>
+                            <input name="UserNameOrPhone" type="text" class="form-control" required placeholder="Nhập email hoặc số điện thoại" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mật Khẩu</label>
+                            <input name="Password" type="password" class="form-control" required placeholder="Nhập mật khẩu" />
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-dark w-100">Đăng Nhập</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert Modal for Login Redirect -->
+    <div class="modal fade" id="loginRequiredModal" tabindex="-1" aria-labelledby="loginRequiredLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-body text-center py-5">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔐</div>
+                    <h5 class="modal-title fw-bold mb-3" id="loginRequiredLabel">
+                        Vui Lòng Đăng Nhập
+                    </h5>
+                    <p class="text-muted mb-4">
+                        Bạn cần đăng nhập để có thể đặt phòng.
+                        <br>
+                        <small>Nếu chưa có tài khoản, bạn có thể đăng ký ngay!</small>
+                    </p>
+                </div>
+                <div class="modal-footer border-0 d-flex justify-content-center gap-2 pb-3">
+                    <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">
+                        Huỷ
+                    </button>
+                    <button type="button" class="btn btn-primary px-4" onclick="openLoginModal()">
+                        Đăng Nhập
+                    </button>
+                    <button type="button" class="btn btn-success px-4" onclick="openRegisterModal()">
+                        Đăng Ký
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ✅ Global Functions for Login/Register
+        function showLoginAlert() {
+            const alertModal = new bootstrap.Modal(document.getElementById('loginRequiredModal'));
+            alertModal.show();
+        }
+
+        function openLoginModal() {
+            const alertModalInstance = bootstrap.Modal.getInstance(document.getElementById('loginRequiredModal'));
+            if (alertModalInstance) {
+                alertModalInstance.hide();
+            }
+
+            const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+            loginModal.show();
+        }
+
+        function openRegisterModal() {
+            const alertModalInstance = bootstrap.Modal.getInstance(document.getElementById('loginRequiredModal'));
+            if (alertModalInstance) {
+                alertModalInstance.hide();
+            }
+
+            const registerModal = new bootstrap.Modal(document.getElementById('registerModal'));
+            registerModal.show();
+        }
+
+        // ✅ Close dropdowns when clicking outside
+        document.addEventListener('click', function (event) {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            dropdowns.forEach(function (dropdown) {
+                if (!dropdown.contains(event.target)) {
+                    const toggle = dropdown.querySelector('[data-bs-toggle="dropdown"]');
+                    if (toggle) {
+                        const instance = bootstrap.Dropdown.getInstance(toggle);
+                        if (instance) {
+                            instance.hide();
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

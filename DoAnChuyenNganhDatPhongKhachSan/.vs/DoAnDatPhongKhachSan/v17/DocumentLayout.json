@@ -1,0 +1,1267 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{004792D6-07B9-482C-8C1D-B69A2CEC6B58}|Infrastructure\\Infrastructure.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\infrastructure\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{004792D6-07B9-482C-8C1D-B69A2CEC6B58}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\booking\\viewcart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\booking\\viewcart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\booking\\mybookings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\booking\\mybookings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\booking\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\booking\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\home\\rooms.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\home\\rooms.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\admin\\newbookings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\admin\\newbookings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\models\\bookingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\models\\bookingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\admincontroller\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\admincontroller\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\admin\\invoiceview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\admin\\invoiceview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|Solution Items{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|Solution Items{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|solutionrelative:docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\appsettings.docker.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\appsettings.docker.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\admincontroller\\adminauthcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\admincontroller\\adminauthcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\models\\paymentbookingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\models\\paymentbookingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\presentation.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\presentation.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Hoang Vy\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.22.1\\build\\Container.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\bookingdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\bookingdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\bookingorder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\bookingorder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\booking\\invoice.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\booking\\invoice.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\admin\\bookinghistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\admin\\bookinghistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\enums\\bookingdetailstatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\enums\\bookingdetailstatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\admin\\getroomtype.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\admin\\getroomtype.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\admin\\getrooms.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\admin\\getrooms.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\admin\\customers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\admin\\customers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\shared\\_homeslider.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\shared\\_homeslider.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\admin\\paymentbookings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\admin\\paymentbookings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\models\\invoiceviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\models\\invoiceviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\admin\\amenities.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\admin\\amenities.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\models\\admindashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\models\\admindashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\adminauth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\adminauth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\account\\editprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\account\\editprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\account\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\account\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\models\\profileviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\models\\profileviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\slideimage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\slideimage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\models\\bookingcartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\models\\bookingcartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\models\\roomviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\models\\roomviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\roomtype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\roomtype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\models\\amenitiesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\models\\amenitiesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\contactdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\contactdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\admin\\sitesetting.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\admin\\sitesetting.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\carousel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\carousel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\sitesetting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\sitesetting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\admin\\feedbacks.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\admin\\feedbacks.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\admin\\slides.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\admin\\slides.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\roomimage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\roomimage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\home\\contacts.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\home\\contacts.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\home\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\home\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\facility.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\facility.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\feature.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\feature.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\roomtypefeature.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\roomtypefeature.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\admin\\reviews.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\admin\\reviews.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\models\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\models\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\domain\\entities\\roomtypefacility.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E150716-7F48-4B1F-AEA4-3FC1987D6709}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\roomtypefacility.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\views\\home\\facilities.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\views\\home\\facilities.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\presentation\\models\\trangchuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC404A3E-2374-441C-92CB-F82CBFB106D1}|Presentation\\Presentation.csproj|solutionrelative:presentation\\models\\trangchuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{004792D6-07B9-482C-8C1D-B69A2CEC6B58}|Infrastructure\\Infrastructure.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\infrastructure\\migrations\\20251016082619_addseedforratingreview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{004792D6-07B9-482C-8C1D-B69A2CEC6B58}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\migrations\\20251016082619_addseedforratingreview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{004792D6-07B9-482C-8C1D-B69A2CEC6B58}|Infrastructure\\Infrastructure.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\infrastructure\\migrations\\20251016082901_addseedforratingreviewagain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{004792D6-07B9-482C-8C1D-B69A2CEC6B58}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\migrations\\20251016082901_addseedforratingreviewagain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{004792D6-07B9-482C-8C1D-B69A2CEC6B58}|Infrastructure\\Infrastructure.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\infrastructure\\migrations\\20251016080350_addroomtypeseedmore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{004792D6-07B9-482C-8C1D-B69A2CEC6B58}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\migrations\\20251016080350_addroomtypeseedmore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{004792D6-07B9-482C-8C1D-B69A2CEC6B58}|Infrastructure\\Infrastructure.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\infrastructure\\migrations\\20251107083643_addcontactisread.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{004792D6-07B9-482C-8C1D-B69A2CEC6B58}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\migrations\\20251107083643_addcontactisread.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{004792D6-07B9-482C-8C1D-B69A2CEC6B58}|Infrastructure\\Infrastructure.csproj|d:\\c sharph\\doanchuyennganhdatphongkhachsan\\infrastructure\\migrations\\20251118025722_addbookingordercico.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{004792D6-07B9-482C-8C1D-B69A2CEC6B58}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\migrations\\20251118025722_addbookingordercico.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "BookingController.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Controllers\\BookingController.cs",
+              "RelativeDocumentMoniker": "Presentation\\Controllers\\BookingController.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Controllers\\BookingController.cs",
+              "RelativeToolTip": "Presentation\\Controllers\\BookingController.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAYwCIAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T07:09:24.567Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ViewCart.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Booking\\ViewCart.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Booking\\ViewCart.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Booking\\ViewCart.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Booking\\ViewCart.cshtml",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAABMAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-17T15:45:31.219Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MyBookings.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Booking\\MyBookings.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Booking\\MyBookings.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Booking\\MyBookings.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Booking\\MyBookings.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAcAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T03:14:10.034Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAewCkAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-15T08:41:04.606Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-15T08:42:32.485Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Program.cs",
+              "RelativeDocumentMoniker": "Presentation\\Program.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Program.cs",
+              "RelativeToolTip": "Presentation\\Program.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAWwA4AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T02:53:21.445Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ApplicationDBContext.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Infrastructure\\Data\\ApplicationDBContext.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Data\\ApplicationDBContext.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Infrastructure\\Data\\ApplicationDBContext.cs",
+              "RelativeToolTip": "Infrastructure\\Data\\ApplicationDBContext.cs",
+              "ViewState": "AgIAAKwAAAAAAAAAAAAAAMcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T08:54:33.017Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Booking\\Create.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Booking\\Create.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Booking\\Create.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Booking\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFsAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-22T07:37:03.54Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Rooms.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\Rooms.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Home\\Rooms.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\Rooms.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Home\\Rooms.cshtml",
+              "ViewState": "AgIAAN4AAAAAAAAAAAAAAOcAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-18T02:14:48.026Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "NewBookings.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\NewBookings.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Admin\\NewBookings.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\NewBookings.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Admin\\NewBookings.cshtml",
+              "ViewState": "AgIAAGsBAAAAAAAAAAAAAGwBAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-06T02:36:41.465Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Room.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\Room.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\Room.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\Room.cs",
+              "RelativeToolTip": "Domain\\Entities\\Room.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA4AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T02:41:44.672Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Presentation\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Presentation\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAAAK8AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-21T08:30:29.816Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Presentation\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Presentation\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAewLcAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T08:44:05.127Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "BookingViewModel.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\BookingViewModel.cs",
+              "RelativeDocumentMoniker": "Presentation\\Models\\BookingViewModel.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\BookingViewModel.cs",
+              "RelativeToolTip": "Presentation\\Models\\BookingViewModel.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAUwCAAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-22T07:30:39.925Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\AdminController\\AdminController.cs",
+              "RelativeDocumentMoniker": "Presentation\\AdminController\\AdminController.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\AdminController\\AdminController.cs",
+              "RelativeToolTip": "Presentation\\AdminController\\AdminController.cs",
+              "ViewState": "AgIAAD4DAAAAAAAAAAAAwPICAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T03:34:10.673Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "InvoiceView.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\InvoiceView.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Admin\\InvoiceView.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\InvoiceView.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Admin\\InvoiceView.cshtml",
+              "ViewState": "AgIAAMwAAAAAAAAAAAAAANkAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T15:55:30.396Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "docker-compose.yml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\docker-compose.yml",
+              "RelativeDocumentMoniker": "docker-compose.yml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\docker-compose.yml",
+              "RelativeToolTip": "docker-compose.yml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAB0AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003775|",
+              "WhenOpened": "2025-12-03T02:45:31.755Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "appsettings.Docker.json",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\appsettings.Docker.json",
+              "RelativeDocumentMoniker": "Presentation\\appsettings.Docker.json",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\appsettings.Docker.json",
+              "RelativeToolTip": "Presentation\\appsettings.Docker.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-03T02:44:20.368Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "Presentation\\appsettings.Development.json",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\appsettings.Development.json",
+              "RelativeToolTip": "Presentation\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-03T02:39:24.472Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\appsettings.json",
+              "RelativeDocumentMoniker": "Presentation\\appsettings.json",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\appsettings.json",
+              "RelativeToolTip": "Presentation\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAACXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-10-15T02:53:36.894Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AdminAuthController.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\AdminController\\AdminAuthController.cs",
+              "RelativeDocumentMoniker": "Presentation\\AdminController\\AdminAuthController.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\AdminController\\AdminAuthController.cs",
+              "RelativeToolTip": "Presentation\\AdminController\\AdminAuthController.cs",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAiwH4AAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T03:27:07.727Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAEEBAAAAAAAAAAAAAEwBAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T07:45:31.893Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Dockerfile",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Dockerfile",
+              "RelativeDocumentMoniker": "Presentation\\Dockerfile",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Dockerfile",
+              "RelativeToolTip": "Presentation\\Dockerfile",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-12-03T02:56:45.804Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\Index.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Admin\\Index.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\Index.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Admin\\Index.cshtml",
+              "ViewState": "AgIAAPwAAAAAAAAAAAAAAO4AAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T07:54:19.005Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "PaymentBookingViewModel.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\PaymentBookingViewModel.cs",
+              "RelativeDocumentMoniker": "Presentation\\Models\\PaymentBookingViewModel.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\PaymentBookingViewModel.cs",
+              "RelativeToolTip": "Presentation\\Models\\PaymentBookingViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T08:38:40.96Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Presentation.csproj",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Presentation.csproj",
+              "RelativeDocumentMoniker": "Presentation\\Presentation.csproj",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Presentation.csproj",
+              "RelativeToolTip": "Presentation\\Presentation.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-10-15T08:12:40.369Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Container.targets",
+              "DocumentMoniker": "C:\\Users\\Hoang Vy\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.22.1\\build\\Container.targets",
+              "ToolTip": "C:\\Users\\Hoang Vy\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.22.1\\build\\Container.targets",
+              "ViewState": "AgIAAA8BAAAAAAAAAAAAACABAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2025-12-03T02:53:50.207Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "BookingDetail.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\BookingDetail.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\BookingDetail.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\BookingDetail.cs",
+              "RelativeToolTip": "Domain\\Entities\\BookingDetail.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T02:47:27.867Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "BookingOrder.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\BookingOrder.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\BookingOrder.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\BookingOrder.cs",
+              "RelativeToolTip": "Domain\\Entities\\BookingOrder.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAkwBQAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T02:46:47.945Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "BookingHistory.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\BookingHistory.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Admin\\BookingHistory.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\BookingHistory.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Admin\\BookingHistory.cshtml",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAtwDgBAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-07T01:35:12.503Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Invoice.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Booking\\Invoice.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Booking\\Invoice.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Booking\\Invoice.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Booking\\Invoice.cshtml",
+              "ViewState": "AgIAALQAAAAAAAAAAAAAAAgAAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-31T08:45:52.097Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "GetRoomType.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\GetRoomType.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Admin\\GetRoomType.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\GetRoomType.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Admin\\GetRoomType.cshtml",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAAAEYAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-21T02:39:07.721Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "GetRooms.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\GetRooms.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Admin\\GetRooms.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\GetRooms.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Admin\\GetRooms.cshtml",
+              "ViewState": "AgIAAIAAAAAAAAAAAAAAAM0AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-08T01:22:37.679Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "BookingDetailStatus.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Enums\\BookingDetailStatus.cs",
+              "RelativeDocumentMoniker": "Domain\\Enums\\BookingDetailStatus.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Enums\\BookingDetailStatus.cs",
+              "RelativeToolTip": "Domain\\Enums\\BookingDetailStatus.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABQAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T08:47:13.274Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Customers.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\Customers.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Admin\\Customers.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\Customers.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Admin\\Customers.cshtml",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAtwE4AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-07T02:39:15.52Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "_HomeSlider.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Shared\\_HomeSlider.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Shared\\_HomeSlider.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Shared\\_HomeSlider.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Shared\\_HomeSlider.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAcAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-09T15:14:08.458Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\User.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\User.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\User.cs",
+              "RelativeToolTip": "Domain\\Entities\\User.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA8wA4AAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T02:41:10.974Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Amenities.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\Amenities.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Admin\\Amenities.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\Amenities.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Admin\\Amenities.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKcAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-09T14:18:00.019Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "PaymentBookings.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\PaymentBookings.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Admin\\PaymentBookings.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\PaymentBookings.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Admin\\PaymentBookings.cshtml",
+              "ViewState": "AgIAADYAAAAAAAAAAAAuwE0AAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-06T09:00:44.013Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "Presentation\\Models\\ErrorViewModel.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "Presentation\\Models\\ErrorViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T15:10:40.098Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "InvoiceViewModel.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\InvoiceViewModel.cs",
+              "RelativeDocumentMoniker": "Presentation\\Models\\InvoiceViewModel.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\InvoiceViewModel.cs",
+              "RelativeToolTip": "Presentation\\Models\\InvoiceViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-20T15:54:22.962Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\AdminAuth\\Login.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\AdminAuth\\Login.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\AdminAuth\\Login.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\AdminAuth\\Login.cshtml",
+              "ViewState": "AgIAACMBAAAAAAAAAAAtwC0BAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T03:32:14.598Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Admin.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\Admin.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\Admin.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\Admin.cs",
+              "RelativeToolTip": "Domain\\Entities\\Admin.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAsAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T08:05:29.8Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "AdminDashboardViewModel.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\AdminDashboardViewModel.cs",
+              "RelativeDocumentMoniker": "Presentation\\Models\\AdminDashboardViewModel.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\AdminDashboardViewModel.cs",
+              "RelativeToolTip": "Presentation\\Models\\AdminDashboardViewModel.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAgwBsAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-20T07:53:01.948Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "EditProfile.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Account\\EditProfile.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Account\\EditProfile.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Account\\EditProfile.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Account\\EditProfile.cshtml",
+              "ViewState": "AgIAADQAAAAAAAAAAAAewF8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T04:14:05.356Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "ChangePassword.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Account\\ChangePassword.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Account\\ChangePassword.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Account\\ChangePassword.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Account\\ChangePassword.cshtml",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAewBwAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T04:15:22.836Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "ProfileViewModel.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\ProfileViewModel.cs",
+              "RelativeDocumentMoniker": "Presentation\\Models\\ProfileViewModel.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\ProfileViewModel.cs",
+              "RelativeToolTip": "Presentation\\Models\\ProfileViewModel.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAqwCkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T03:43:56.574Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Account\\Profile.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Account\\Profile.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Account\\Profile.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Account\\Profile.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAK8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T04:10:15.128Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "SlideImage.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\SlideImage.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\SlideImage.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\SlideImage.cs",
+              "RelativeToolTip": "Domain\\Entities\\SlideImage.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA0AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T14:38:32.347Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "20251118025722_AddBookingOrderCICO.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Infrastructure\\Migrations\\20251118025722_AddBookingOrderCICO.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Migrations\\20251118025722_AddBookingOrderCICO.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Infrastructure\\Migrations\\20251118025722_AddBookingOrderCICO.cs",
+              "RelativeToolTip": "Infrastructure\\Migrations\\20251118025722_AddBookingOrderCICO.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T02:57:23.207Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "BookingCartItem.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\BookingCartItem.cs",
+              "RelativeDocumentMoniker": "Presentation\\Models\\BookingCartItem.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\BookingCartItem.cs",
+              "RelativeToolTip": "Presentation\\Models\\BookingCartItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T15:58:26.648Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "RoomViewModel.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\RoomViewModel.cs",
+              "RelativeDocumentMoniker": "Presentation\\Models\\RoomViewModel.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\RoomViewModel.cs",
+              "RelativeToolTip": "Presentation\\Models\\RoomViewModel.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAIwBgAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-18T02:10:24.149Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Domain.csproj",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Domain.csproj",
+              "RelativeDocumentMoniker": "Domain\\Domain.csproj",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Domain.csproj",
+              "RelativeToolTip": "Domain\\Domain.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-17T08:45:24.462Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "RoomType.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\RoomType.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\RoomType.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\RoomType.cs",
+              "RelativeToolTip": "Domain\\Entities\\RoomType.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA8AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T08:06:08.955Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "AmenitiesViewModel.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\AmenitiesViewModel.cs",
+              "RelativeDocumentMoniker": "Presentation\\Models\\AmenitiesViewModel.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\AmenitiesViewModel.cs",
+              "RelativeToolTip": "Presentation\\Models\\AmenitiesViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T14:21:19.8Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "ContactDetail.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\ContactDetail.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\ContactDetail.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\ContactDetail.cs",
+              "RelativeToolTip": "Domain\\Entities\\ContactDetail.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA1wAsAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T08:10:29.108Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "SiteSetting.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\SiteSetting.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Admin\\SiteSetting.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\SiteSetting.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Admin\\SiteSetting.cshtml",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAAAIcAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T00:32:14.807Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "SiteSetting.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\SiteSetting.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\SiteSetting.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\SiteSetting.cs",
+              "RelativeToolTip": "Domain\\Entities\\SiteSetting.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAIwAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-10T00:11:32.212Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "Carousel.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\Carousel.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\Carousel.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\Carousel.cs",
+              "RelativeToolTip": "Domain\\Entities\\Carousel.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAwAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T08:11:06.901Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "Feedbacks.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\Feedbacks.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Admin\\Feedbacks.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\Feedbacks.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Admin\\Feedbacks.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-07T08:58:30.057Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "Slides.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\Slides.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Admin\\Slides.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\Slides.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Admin\\Slides.cshtml",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAACkAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-09T14:56:39.668Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "Contacts.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\Contacts.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Home\\Contacts.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\Contacts.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Home\\Contacts.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-20T15:00:13.815Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "RoomImage.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\RoomImage.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\RoomImage.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\RoomImage.cs",
+              "RelativeToolTip": "Domain\\Entities\\RoomImage.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T02:42:36.686Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\Details.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Home\\Details.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\Details.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Home\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-04T02:50:45.238Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "Facility.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\Facility.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\Facility.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\Facility.cs",
+              "RelativeToolTip": "Domain\\Entities\\Facility.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA0AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T02:43:22.581Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "Feature.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\Feature.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\Feature.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\Feature.cs",
+              "RelativeToolTip": "Domain\\Entities\\Feature.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA8AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T02:45:01.341Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "RoomTypeFeature.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\RoomTypeFeature.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\RoomTypeFeature.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\RoomTypeFeature.cs",
+              "RelativeToolTip": "Domain\\Entities\\RoomTypeFeature.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T02:49:12.295Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "Reviews.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\Reviews.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Admin\\Reviews.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Admin\\Reviews.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Admin\\Reviews.cshtml",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAewGgAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-07T08:06:58.204Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "About.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\About.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Home\\About.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\About.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Home\\About.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-21T07:08:52.969Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "20251107083643_AddContactIsRead.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Infrastructure\\Migrations\\20251107083643_AddContactIsRead.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Migrations\\20251107083643_AddContactIsRead.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Infrastructure\\Migrations\\20251107083643_AddContactIsRead.cs",
+              "RelativeToolTip": "Infrastructure\\Migrations\\20251107083643_AddContactIsRead.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-07T08:36:43.979Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "RegisterViewModel.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\RegisterViewModel.cs",
+              "RelativeDocumentMoniker": "Presentation\\Models\\RegisterViewModel.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\RegisterViewModel.cs",
+              "RelativeToolTip": "Presentation\\Models\\RegisterViewModel.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAxwA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-21T08:29:43.836Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "RoomTypeFacility.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\RoomTypeFacility.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\RoomTypeFacility.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Domain\\Entities\\RoomTypeFacility.cs",
+              "RelativeToolTip": "Domain\\Entities\\RoomTypeFacility.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T02:50:11.45Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "Facilities.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\Facilities.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Home\\Facilities.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\Facilities.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Home\\Facilities.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-20T02:44:25.989Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "Presentation\\Views\\Home\\Privacy.cshtml",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "Presentation\\Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-04T03:25:43.286Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "TrangChuViewModel.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\TrangChuViewModel.cs",
+              "RelativeDocumentMoniker": "Presentation\\Models\\TrangChuViewModel.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Presentation\\Models\\TrangChuViewModel.cs",
+              "RelativeToolTip": "Presentation\\Models\\TrangChuViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T15:14:03.013Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "20251016082619_AddSeedForRatingReview.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Infrastructure\\Migrations\\20251016082619_AddSeedForRatingReview.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Migrations\\20251016082619_AddSeedForRatingReview.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Infrastructure\\Migrations\\20251016082619_AddSeedForRatingReview.cs",
+              "RelativeToolTip": "Infrastructure\\Migrations\\20251016082619_AddSeedForRatingReview.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAwA8AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T08:26:20.281Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "20251016082901_AddSeedForRatingReviewAgain.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Infrastructure\\Migrations\\20251016082901_AddSeedForRatingReviewAgain.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Migrations\\20251016082901_AddSeedForRatingReviewAgain.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Infrastructure\\Migrations\\20251016082901_AddSeedForRatingReviewAgain.cs",
+              "RelativeToolTip": "Infrastructure\\Migrations\\20251016082901_AddSeedForRatingReviewAgain.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T08:29:01.892Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "20251016080350_AddRoomTypeSeedMore.cs",
+              "DocumentMoniker": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Infrastructure\\Migrations\\20251016080350_AddRoomTypeSeedMore.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Migrations\\20251016080350_AddRoomTypeSeedMore.cs",
+              "ToolTip": "D:\\C sharph\\DoAnChuyenNganhDatPhongKhachSan\\Infrastructure\\Migrations\\20251016080350_AddRoomTypeSeedMore.cs",
+              "RelativeToolTip": "Infrastructure\\Migrations\\20251016080350_AddRoomTypeSeedMore.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T08:03:51.125Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

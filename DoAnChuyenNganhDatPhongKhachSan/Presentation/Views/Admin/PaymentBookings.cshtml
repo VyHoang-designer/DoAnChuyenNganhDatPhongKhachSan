@@ -1,0 +1,94 @@
+﻿@model List<Presentation.Models.PaymentBookingViewModel>
+@{
+	Layout = "_AdminLayout";
+    var idx = 1;
+}
+
+<div class="container my-4">
+    <h2 class="fw-bold mb-3">Thanh Toán Trả Phòng</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-bordered align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Thông Tin Khách Hàng</th>
+                        <th>Phòng</th>
+                        <th>Thông Tin Phòng Đặt</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="@(idx % 2 == 0 ? "table-light" : "")">
+                            <td>@idx</td>
+                            <td>  
+                                <div>
+                                    <span class="badge bg-primary">
+                                        ID Đặt Phòng: @item.Order.OrderCode
+                                    </span><br />
+                                    <b>Tên:</b> @item.User.FullName <br />
+                                    <b>Điện Thoại:</b> @item.User.Phone
+                                </div>
+                            </td>
+                            <td>
+                                <div>
+                                    <b>Phòng:</b> @item.Room.Name<br />
+                                    <b>Giá:</b> @item.Room.RoomType.PricePerNight.ToString("N0") vnd /đêm<br />
+                                    <b>Tổng (nếu thanh toán hôm nay):</b>
+                                    @item.AmountIfPayToday.ToString("N0") vnd
+                                </div>
+                            </td>
+                            <td>
+                                <div>
+                                    <b>Ngày Vào:</b> @item.Detail.CheckIn.ToString("dd-MM-yyyy")<br />
+                                    <b>Ngày Trả:</b> @item.Detail.CheckOut.ToString("dd-MM-yyyy")<br />
+                                    <b>Thời Gian:</b> @item.TotalDays ngày<br />
+
+                                    @if (item.IsExpired)
+                                    {
+                                        <b>Thời Gian Còn Lại:</b>
+                                        <span class="badge bg-warning text-dark">Đã hết hạn</span>
+                                    }
+                                    else
+                                    {
+                                        <div>
+                                        <b>Thời Gian Còn Lại:</b> @item.RemainingDays ngày
+                                        </div>
+                                    }
+                                </div>
+                            </td>
+                            <td>
+                                <form asp-action="ConfirmPayment" method="post" class="mb-2">
+                                    <input type="hidden" name="id" value="@item.DetailId" />
+                                    <button type="submit"
+                                            class="btn btn-success btn-sm"
+                                            onclick="return confirm('Xác nhận thanh toán cho đơn @item.Order.OrderCode ?');">
+                                        <i class="bi bi-check2-circle me-1"></i> Xác Nhận Thanh Toán
+                                    </button>
+                                </form>
+
+                                <form asp-action="CancelBooking" method="post">
+                                    <input type="hidden" name="id" value="@item.DetailId" />
+                                    <button type="submit" class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Hủy đặt phòng này?');">
+                                        <i class="bi bi-trash3 me-1"></i> Hủy Đặt Phòng
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        idx++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

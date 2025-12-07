@@ -1,0 +1,118 @@
+﻿@model List<Domain.Entities.ContactDetail>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page-header">
+    <h2 class="fw-bold mb-0">Khách Hàng Phản Hồi</h2>
+</div>
+
+<div class="admin-content">
+
+    <!-- Nút đánh dấu tất cả đã đọc + xoá tất cả -->
+    <div class="d-flex justify-content-end mb-3">
+        <form asp-controller="Admin"
+              asp-action="MarkAllFeedbacksAsRead"
+              method="post"
+              class="me-2">
+            @Html.AntiForgeryToken()
+            <button type="submit"
+                    class="btn btn-dark btn-sm"
+                    onclick="return confirm('Đánh dấu tất cả phản hồi là đã đọc?');">
+                ✓ Đánh dấu tất cả đã đọc
+            </button>
+        </form>
+
+        <form asp-controller="Admin"
+              asp-action="DeleteAllFeedbacks"
+              method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit"
+                    class="btn btn-danger btn-sm"
+                    onclick="return confirm('Bạn có chắc chắn muốn xoá TẤT CẢ phản hồi?');">
+                <i class="bi bi-trash"></i> Xoá tất cả
+            </button>
+        </form>
+    </div>
+
+    <div class="bg-white rounded shadow-sm p-3">
+        <table class="table align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width:40px;">#</th>
+                    <th style="width:160px;">Tên</th>
+                    <th style="width:200px;">Email</th>
+                    <th style="width:200px;">Tiêu đề</th>
+                    <th>Tin nhắn</th>
+                    <th style="width:120px;">Ngày</th>
+                    <th style="width:150px;">Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            Chưa có phản hồi nào.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    var index = 1;
+                    foreach (var fb in Model)
+                    {
+                        <tr class="@(index % 2 == 0 ? "bg-light" : "")">
+                            <td>@index</td>
+                            <td>@fb.FullName</td>
+                            <td>@fb.Email</td>
+                            <td>@fb.Subject</td>
+                            <td>@fb.Message</td>
+                            <td>@fb.CreatedAt.ToString("dd-MM-yyyy")</td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    @if (!fb.IsRead)
+                                    {
+                                        <form asp-controller="Admin"
+                                              asp-action="MarkFeedbackAsRead"
+                                              method="post"
+                                              class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@fb.Id" />
+                                            <button type="submit"
+                                                    class="btn btn-primary btn-sm">
+                                                Đánh dấu đã đọc
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success align-self-center">
+                                            Đã đọc
+                                        </span>
+                                    }
+
+                                    <form asp-controller="Admin"
+                                          asp-action="DeleteFeedback"
+                                          method="post"
+                                          class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@fb.Id" />
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Xoá phản hồi này?');">
+                                            Xoá
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+
+                        index++;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

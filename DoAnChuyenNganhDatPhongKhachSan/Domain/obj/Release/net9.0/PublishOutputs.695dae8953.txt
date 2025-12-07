@@ -1,0 +1,15 @@
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Domain.dll
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Domain.deps.json
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Domain.pdb
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Microsoft.AspNetCore.Cryptography.Internal.dll
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Microsoft.Extensions.Caching.Abstractions.dll
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Microsoft.Extensions.DependencyInjection.dll
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Microsoft.Extensions.Identity.Core.dll
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Microsoft.Extensions.Identity.Stores.dll
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Microsoft.Extensions.Logging.dll
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Microsoft.Extensions.Logging.Abstractions.dll
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Microsoft.Extensions.Options.dll
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\Microsoft.Extensions.Primitives.dll
+D:\C sharph\DoAnChuyenNganhDatPhongKhachSan\publish\System.Diagnostics.DiagnosticSource.dll

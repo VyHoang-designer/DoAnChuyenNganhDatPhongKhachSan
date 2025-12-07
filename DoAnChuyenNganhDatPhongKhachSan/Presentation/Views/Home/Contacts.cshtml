@@ -1,0 +1,68 @@
+﻿<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<div class="container my-5">
+    <h2 class="text-center fw-bold mb-2" style="font-family: Calibri, cursive; letter-spacing:2px; text-transform:uppercase;">
+        LIÊN HỆ CHÚNG TÔI
+    </h2>
+    <div class="text-center mb-4">Liên hệ và góp ý với chúng tôi</div>
+    <div class="row g-4 justify-content-center">
+        <!-- Bên trái: Bản đồ & Thông tin -->
+        <div class="col-md-6">
+            <div class="bg-white rounded shadow-sm p-4 h-100">
+                <!-- Map -->
+                <div class="mb-3">
+                    <iframe src="https://www.google.com/maps?q=173+Đ.+Cổ+Loa,+Phường+2,+Đà+Lạt,+Lâm+Đồng,+Việt+Nam&output=embed"
+                            width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div>
+                    <div class="mb-2">
+                        <i class="fa fa-map-marker"></i>
+                        <b>Địa chỉ:</b> 173 Đ. Cổ Loa, Phường 2, Đà Lạt, Lâm Đồng, Việt Nam
+                    </div>
+                    <div class="mb-2">
+                        <i class="fa fa-phone"></i>
+                        <b>Điện thoại:</b> +862514115
+                    </div>
+                    <div class="mb-2">
+                        <i class="fa fa-envelope"></i>
+                        <b>Email:</b> hahoangvy2004@gmail.com
+                    </div>
+                    <div class="mb-2">
+                        <b>Theo Dõi Ngay</b><br>
+                        <a href="http://www.facebook.com/hoang.vy.360576/" target="_blank" class="me-3 text-decoration-none text-dark">
+                            <i class="bi bi-facebook fs-4"></i> <span class="fw-bold"></span>
+                        </a>
+                        <a href="https://instagram.com/" target="_blank" class="text-decoration-none text-dark">
+                            <i class="bi bi-instagram fs-4"></i> <span class="fw-bold"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Bên phải: Form liên hệ -->
+        <div class="col-md-6">
+            <div class="bg-white rounded shadow-sm p-4 h-100">
+                <h5 class="fw-bold mb-3">Gửi Tin Nhắn</h5>
+                <form asp-action="Contact" method="post" class="row g-3">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label class="form-label">Họ và Tên</label>
+                        <input type="text" name="FullName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="Email" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tiêu Đề</label>
+                        <input type="text" name="Subject" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tin Nhắn</label>
+                        <textarea name="Message" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success px-4">Gửi</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

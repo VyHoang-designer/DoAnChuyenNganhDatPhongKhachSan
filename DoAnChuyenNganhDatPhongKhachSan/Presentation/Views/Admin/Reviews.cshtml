@@ -1,0 +1,110 @@
+﻿@model List<Domain.Entities.RatingReview>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page-header">
+    <h2 class="fw-bold mb-0">Đánh Giá</h2>
+</div>
+
+<div class="admin-content">
+
+    <!-- Nút trên cùng bên phải -->
+    <div class="d-flex justify-content-end mb-3">
+        <form asp-action="MarkAllReviewsAsRead" asp-controller="Admin" method="post" class="me-2">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-dark btn-sm"
+                    onclick="return confirm('Đánh dấu tất cả đánh giá là đã đọc?');">
+                ✓ Đánh dấu tất cả đã đọc
+            </button>
+        </form>
+
+        <form asp-action="DeleteAllReviews" asp-controller="Admin" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger btn-sm"
+                    onclick="return confirm('Bạn có chắc chắn muốn xoá TẤT CẢ đánh giá?');">
+                <i class="bi bi-trash"></i> Xoá tất cả
+            </button>
+        </form>
+    </div>
+
+    <div class="bg-white rounded shadow-sm p-3">
+        <table class="table align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width:40px;">#</th>
+                    <th style="width:200px;">Tên phòng</th>
+                    <th style="width:160px;">Tên khách hàng</th>
+                    <th style="width:90px;">Đánh giá</th>
+                    <th>Nhận xét</th>
+                    <th style="width:120px;">Ngày</th>
+                    <th style="width:160px;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            Chưa có đánh giá nào.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    var index = 1;
+                    foreach (var r in Model)
+                    {
+                        <tr class="@(index % 2 == 0 ? "bg-light" : "")">
+                            <td>@index</td>
+                            <td>@r.RoomType?.Name</td>
+                            <td>@r.User?.FullName</td>
+                            <td>@r.Stars</td>
+                            <td>@r.Comment</td>
+                            <td>@r.CreatedAt.ToString("dd-MM-yyyy")</td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    @if (!(r.IsRead ?? false))
+                                    {
+                                        <form asp-controller="Admin"
+                                              asp-action="MarkReviewAsRead"
+                                              method="post"
+                                              class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@r.Id" />
+                                            <button type="submit" class="btn btn-primary btn-sm">
+                                                Đánh dấu là đã đọc
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success align-self-center">
+                                            Đã đọc
+                                        </span>
+                                    }
+
+                                    <form asp-controller="Admin"
+                                          asp-action="DeleteReview"
+                                          method="post"
+                                          class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@r.Id" />
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Xoá đánh giá này?');">
+                                            Xoá
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+
+                        index++;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

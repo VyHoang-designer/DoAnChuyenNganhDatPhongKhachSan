@@ -1,0 +1,187 @@
+﻿@model Presentation.Models.AmenitiesViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    int idx = 1;
+}
+
+<div class="admin-page-header">
+    <h2 class="fw-bold mb-3">Cơ Sở &amp; Tiện Nghi</h2>
+</div>
+
+<div class="admin-content">
+    <!-- ĐẶC TÍNH PHÒNG -->
+    <div class="bg-white rounded shadow-sm p-3 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0">Đặc Tính Phòng</h5>
+            <button class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#featureModal">
+                <i class="bi bi-plus-lg me-1"></i> Thêm
+            </button>
+        </div>
+        <table class="table align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width:70px;">#</th>
+                    <th>Tên</th>
+                    <th style="width:140px;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Features.Count == 0)
+                {
+                    <tr><td colspan="3" class="text-center text-muted">Chưa có đặc tính.</td></tr>
+                }
+                else
+                {
+                    idx = 1;
+                    foreach (var f in Model.Features)
+                    {
+                        <tr>
+                            <td>@idx</td>
+                            <td>@f.Name</td>
+                            <td>
+                                <form asp-controller="Admin" asp-action="DeleteFeature" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@f.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Xoá đặc tính này?')">
+                                        <i class="bi bi-trash"></i> Xoá
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        idx++;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- TIỆN NGHI & TRANG THIẾT BỊ -->
+    <div class="bg-white rounded shadow-sm p-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0">Tiện Nghi &amp; Trang Thiết Bị</h5>
+            <button class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#facilityModal">
+                <i class="bi bi-plus-lg me-1"></i> Thêm
+            </button>
+        </div>
+        <table class="table align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width:70px;">#</th>
+                    <th style="width:90px;">Icon</th>
+                    <th style="width:220px;">Tên</th>
+                    <th>Mô tả</th>
+                    <th style="width:140px;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Facilities.Count == 0)
+                {
+                    <tr><td colspan="5" class="text-center text-muted">Chưa có tiện nghi.</td></tr>
+                }
+                else
+                {
+                    idx = 1;
+                    foreach (var fac in Model.Facilities)
+                    {
+                        <tr>
+                            <td>@idx</td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(fac.IconUrl))
+                                {
+                                    if (fac.IconUrl.StartsWith("bi-"))
+                                    {
+                                        <i class="bi @fac.IconUrl" style="font-size:1.4rem;"></i>
+                                    }
+                                    else
+                                    {
+                                        <img src="@fac.IconUrl" alt="icon" style="height:28px; width:28px; object-fit:contain;" />
+                                    }
+                                }
+                            </td>
+                            <td>@fac.Name</td>
+                            <td>@fac.Description</td>
+                            <td>
+                                <form asp-controller="Admin" asp-action="DeleteFacility" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@fac.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Xoá tiện nghi này?')">
+                                        <i class="bi bi-trash"></i> Xoá
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        idx++;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal: Thêm đặc tính -->
+<div class="modal fade" id="featureModal" tabindex="-1" aria-labelledby="featureModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-controller="Admin" asp-action="CreateFeature" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h5 class="modal-title" id="featureModalLabel">Thêm đặc tính</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label">Tên đặc tính</label>
+                    <input type="text" name="name" class="form-control" required maxlength="200" />
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Hủy</button>
+                    <button class="btn btn-dark" type="submit">Thêm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Thêm tiện nghi -->
+<div class="modal fade" id="facilityModal" tabindex="-1" aria-labelledby="facilityModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-controller="Admin" asp-action="CreateFacility" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h5 class="modal-title" id="facilityModalLabel">Thêm tiện nghi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label class="form-label">Tên tiện nghi</label>
+                        <input type="text" name="name" class="form-control" required maxlength="200" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Mô tả</label>
+                        <textarea name="description" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Icon</label>
+                        <input type="text" name="icon" class="form-control" placeholder="Sử dụng ảnh URL để nhập" />
+                        <small class="text-muted">Nhập class Bootstrap Icons hoặc URL ảnh.</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Hủy</button>
+                    <button class="btn btn-dark" type="submit">Thêm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @if (TempData["EditError"] != null)
+    {
+        <script>alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["EditError"])));</script>
+    }
+    @if (TempData["EditSuccess"] != null)
+    {
+        <script>alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["EditSuccess"])));</script>
+    }
+}

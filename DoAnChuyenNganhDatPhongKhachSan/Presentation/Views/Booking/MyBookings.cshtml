@@ -1,0 +1,256 @@
+﻿@model List<Domain.Entities.BookingOrder>
+
+@{
+    ViewData["Title"] = "Đơn Của Tôi";
+}
+
+<div class="container my-5">
+    <h2 class="fw-bold mb-4">Đơn Của Tôi</h2>
+
+    @if (TempData["RatingSuccess"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["RatingSuccess"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    }
+    @if (TempData["RatingFailed"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["RatingFailed"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    }
+
+    @if (!Model?.Any() == true)
+    {
+        <div class="alert alert-info text-center py-5">
+            <h4>😕 Bạn chưa có đơn đặt phòng nào</h4>
+            <p class="text-muted">Hãy bắt đầu tìm phòng và đặt ngay!</p>
+            <a href="/Rooms" class="btn btn-primary mt-3">🔍 Tìm Phòng</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var order in Model.OrderByDescending(o => o.CreatedAt))
+            {
+                var statusClass = order.Status switch
+                {
+                    "Chờ xác nhận" => "warning text-dark",
+                    "Đã xác nhận" => "info",
+                    "Đã thanh toán" => "success",
+                    "Đã hủy" => "danger",
+                    _ => "secondary"
+                };
+
+                var statusIcon = order.Status switch
+                {
+                    "Chờ xác nhận" => "⏳",
+                    "Đã xác nhận" => "✅",
+                    "Đã thanh toán" => "💳",
+                    "Đã hủy" => "❌",
+                    _ => "❓"
+                };
+
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow-sm h-100 border-0">
+                        <!-- Header -->
+                        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="fw-bold mb-1">Mã Đơn: @order.OrderCode</h6>
+                                <small class="text-muted">@order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</small>
+                            </div>
+                            <span class="badge bg-@statusClass fs-6">
+                                @statusIcon @order.Status
+                            </span>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="card-body">
+                            <!-- Dates -->
+                            <div class="mb-3">
+                                <p class="mb-1">
+                                    <strong>📅 Check-in:</strong>
+                                    <br>
+                                    @order.CheckIn.ToString("dddd, dd/MM/yyyy")
+                                </p>
+                                <p>
+                                    <strong>📅 Check-out:</strong>
+                                    <br>
+                                    @order.CheckOut.ToString("dddd, dd/MM/yyyy")
+                                </p>
+                            </div>
+
+                            <hr>
+
+                            <!-- Rooms Summary -->
+                            <div class="mb-3">
+                                <p class="mb-2">
+                                    <strong>🛏️Số lượng phòng đặt: (@order.BookingDetails?.Count) Phòng:</strong>
+                                </p>
+                                <div style="max-height: 150px; overflow-y: auto;">
+                                    @foreach (var detail in order.BookingDetails ?? new List<Domain.Entities.BookingDetail>())
+                                    {
+                                        var nights = (detail.CheckOut.Date - detail.CheckIn.Date).Days;
+                                        <div class="mb-2 p-2 bg-light rounded border-start border-primary border-3">
+                                            <p class="mb-1">
+                                                <strong>@detail.Room?.Name</strong>
+                                                <br>
+                                                <small class="text-muted">@detail.Room?.RoomType?.Name</small>
+                                            </p>
+                                            <p class="mb-0">
+                                                <small>
+                                                    @detail.CheckIn.ToString("dd/MM") →
+                                                    @detail.CheckOut.ToString("dd/MM")
+                                                    (@nights đêm)
+                                                </small>
+                                                <br>
+                                                <strong class="text-success">@detail.TotalPrice.ToString("N0") VND</strong>
+                                            </p>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- Price -->
+                            <div class="bg-light p-3 rounded mb-3">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Tổng Tiền:</span>
+                                    <strong class="text-success fs-5">@order.TotalPrice.ToString("N0") VND</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer: Actions -->
+                        <div class="card-footer bg-white d-flex gap-2">
+                            <!-- View Invoice -->
+                            <a href="/Booking/Invoice/@order.Id" class="btn btn-sm btn-outline-primary flex-grow-1">
+                                👁️ Xem Chi Tiết
+                            </a>
+                            @if (order.Status == "Đã thanh toán" && User.Identity.IsAuthenticated)
+                            {
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-success flex-grow-1"
+                                        onclick="openRatingModal(@order.Id, @order.BookingDetails.First().Room.RoomTypeId)">
+                                    ⭐ Đánh giá
+                                </button>
+                            }
+                            <!-- Cancel (if not cancelled) -->
+                            @if (order.Status != "Đã hủy")
+                            {
+                                <form method="post" action="/Booking/Cancel" class="flex-grow-1">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="bookingId" value="@order.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger w-100"
+                                            onclick="return confirm('Bạn chắc chắn muốn hủy đơn này?')">
+                                        ✕ Hủy
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <button class="btn btn-sm btn-secondary flex-grow-1" disabled>
+                                    ✕ Đã Hủy
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Total Summary -->
+        <div class="row mt-5">
+            <div class="col-md-4 offset-md-8">
+                <div class="card bg-light border-0">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">📊 Tóm Tắt</h6>
+                        <p class="mb-2">
+                            <strong>Tổng Đơn:</strong>
+                            <span class="badge bg-primary">@Model.Count</span>
+                        </p>
+                        <p class="mb-2">
+                            <strong>Chờ Xác Nhận:</strong>
+                            <span class="badge bg-warning text-dark">@Model.Count(o => o.Status == "Chờ xác nhận")</span>
+                        </p>
+                        <p class="mb-2">
+                            <strong>Đã Xác Nhận:</strong>
+                            <span class="badge bg-info">@Model.Count(o => o.Status == "Đã xác nhận")</span>
+                        </p>
+                        <p class="mb-0">
+                            <strong>Đã Thanh Toán:</strong>
+                            <span class="badge bg-success">@Model.Count(o => o.Status == "Đã thanh toán")</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Back Button -->
+<div class="text-center mt-5">
+    <a href="/" class="btn btn-outline-secondary">
+        🏠 Trang Chủ
+    </a>
+</div>
+ 
+<div class="modal fade" id="ratingModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <form asp-controller="Rating" asp-action="CreateRating" method="post">
+            @Html.AntiForgeryToken()
+            <div class="modal-header">
+              <h5 class="modal-title">Đánh giá phòng</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+              <input type="hidden" id="roomTypeId" name="roomTypeId" />
+              <input type="hidden" id="bookingOrderId" name="bookingOrderId" />
+
+              <div class="mb-3">
+                <label class="form-label">Số sao</label>
+                <select name="stars" class="form-select">
+                  <option value="5">⭐⭐⭐⭐⭐ - Rất tốt</option>
+                  <option value="4">⭐⭐⭐⭐ - Tốt</option>
+                  <option value="3">⭐⭐⭐ - Bình thường</option>
+                  <option value="2">⭐⭐ - Chưa tốt</option>
+                  <option value="1">⭐ - Rất tệ</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Bình luận</label>
+                <textarea name="comment" class="form-control" rows="3"
+                          placeholder="Chia sẻ trải nghiệm của bạn..."></textarea>
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                Hủy
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Gửi đánh giá
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+@section Scripts {
+    <script>
+        function openRatingModal(orderId, roomTypeId) {
+            document.getElementById('bookingOrderId').value = orderId;
+            document.getElementById('roomTypeId').value = roomTypeId;
+
+            const modal = new bootstrap.Modal(document.getElementById('ratingModal'));
+            modal.show();
+        }
+    </script>
+}

@@ -1,0 +1,183 @@
+﻿@model Domain.Entities.SiteSetting
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Thiết Lập Website";
+}
+
+<div class="admin-page-header">
+    <h2 class="fw-bold mb-3">Thiết Lập Website</h2>
+</div>
+
+<div class="admin-content">
+
+    <!-- Card: Thiết lập chung -->
+    <div class="bg-white rounded shadow-sm p-3 mb-4 position-relative">
+        <h5 class="fw-bold mb-3">Thiết Lập Chung</h5>
+        <p class="mb-1"><b>Tiêu Đề Website</b><br />@Model.SiteTitle</p>
+        <p class="mb-1"><b>Giới Thiệu</b><br />@Model.Introduction</p>
+
+        <button class="btn btn-dark btn-sm position-absolute top-0 end-0 m-3"
+                data-bs-toggle="modal" data-bs-target="#generalModal">
+            <i class="bi bi-pencil-square me-1"></i>Sửa
+        </button>
+    </div>
+
+    <!-- Card: Liên hệ / Social / Map -->
+    <div class="bg-white rounded shadow-sm p-3 position-relative">
+        <h5 class="fw-bold mb-3">Thiết Lập Liên Hệ</h5>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <p class="mb-1"><b>Địa Chỉ</b><br />@Model.Address</p>
+                <p class="mb-1"><b>Google Map URL</b><br />@Model.GoogleMapUrl</p>
+                <p class="mb-1">
+                    <b>Số Điện Thoại</b><br />
+                    @if (!string.IsNullOrWhiteSpace(Model.Phone1))
+                    {
+                        <span>📞 @Model.Phone1</span>
+                        <br />
+}
+                    @if (!string.IsNullOrWhiteSpace(Model.Phone2))
+                    {
+                        <span>📞 @Model.Phone2</span>
+                        <br />
+}
+                </p>
+                <p class="mb-1"><b>Email</b><br />@Model.Email</p>
+                <p class="mb-1">
+                    <b>Mạng Xã Hội</b><br />
+                    @if (!string.IsNullOrWhiteSpace(Model.FacebookUrl))
+                    {
+                        <span>🌐 <a href="@Model.FacebookUrl" target="_blank">@Model.FacebookUrl</a></span>
+                        <br />
+}
+                    @if (!string.IsNullOrWhiteSpace(Model.InstagramUrl))
+                    {
+                        <span>🌐 <a href="@Model.InstagramUrl" target="_blank">@Model.InstagramUrl</a></span>
+                        <br />
+}
+                    @if (!string.IsNullOrWhiteSpace(Model.TwitterUrl))
+                    {
+                        <span>🌐 <a href="@Model.TwitterUrl" target="_blank">@Model.TwitterUrl</a></span>
+                        <br />
+}
+                </p>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-1"><b>Bản Đồ</b></p>
+                <div class="border rounded overflow-hidden" style="height:260px;">
+                    @if (!string.IsNullOrWhiteSpace(Model.MapEmbedHtml))
+                    {
+                        @Html.Raw(Model.MapEmbedHtml)
+                    }
+                    else if (!string.IsNullOrWhiteSpace(Model.GoogleMapUrl))
+                    {
+                        <iframe src="@Model.GoogleMapUrl"
+                                width="100%" height="260" style="border:0;"
+                                allowfullscreen="" loading="lazy"></iframe>
+                    }
+                    else
+                    {
+                        <div class="text-muted small p-2">Chưa cấu hình bản đồ.</div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-dark btn-sm position-absolute top-0 end-0 m-3"
+                style="margin-top:3.2rem;"
+                data-bs-toggle="modal" data-bs-target="#contactModal">
+            <i class="bi bi-pencil-square me-1"></i>Sửa
+        </button>
+    </div>
+
+</div>
+
+<!-- Modal: Cập nhật chung -->
+<div class="modal fade" id="generalModal" tabindex="-1" aria-labelledby="generalModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="UpdateGeneral" asp-controller="Admin" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="modal-header">
+                    <h5 class="modal-title" id="generalModalLabel">Cập nhật Thiết Lập Chung</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label class="form-label">Tiêu Đề Website</label>
+                        <input type="text" name="siteTitle" value="@Model.SiteTitle" class="form-control" maxlength="250" required />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Giới Thiệu</label>
+                        <textarea name="introduction" rows="5" class="form-control">@Model.Introduction</textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Hủy</button>
+                    <button class="btn btn-dark" type="submit">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Cập nhật Liên hệ -->
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form asp-action="UpdateContact" asp-controller="Admin" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="modal-header">
+                    <h5 class="modal-title" id="contactModalLabel">Cập nhật Liên Hệ & Mạng Xã Hội</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Địa Chỉ</label>
+                            <input type="text" name="address" value="@Model.Address" class="form-control" />
+                            <label class="form-label mt-2">Google Map URL</label>
+                            <input type="text" name="googleMapUrl" value="@Model.GoogleMapUrl" class="form-control" placeholder="https://maps.google.com/..." />
+                            <label class="form-label mt-2">Map Embed (iframe HTML - tùy chọn)</label>
+                            <textarea name="mapEmbedHtml" rows="3" class="form-control" placeholder="<iframe ...>">@Model.MapEmbedHtml</textarea>
+                            <label class="form-label mt-2">Số Điện Thoại 1</label>
+                            <input type="text" name="phone1" value="@Model.Phone1" class="form-control" />
+                            <label class="form-label mt-2">Số Điện Thoại 2</label>
+                            <input type="text" name="phone2" value="@Model.Phone2" class="form-control" />
+                            <label class="form-label mt-2">Email</label>
+                            <input type="email" name="email" value="@Model.Email" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Facebook URL</label>
+                            <input type="text" name="facebookUrl" value="@Model.FacebookUrl" class="form-control" />
+                            <label class="form-label mt-2">Instagram URL</label>
+                            <input type="text" name="instagramUrl" value="@Model.InstagramUrl" class="form-control" />
+                            <label class="form-label mt-2">Twitter URL</label>
+                            <input type="text" name="twitterUrl" value="@Model.TwitterUrl" class="form-control" />
+                            <div class="alert alert-info small mt-3">
+                                Nếu nhập cả Map Embed HTML thì iframe sẽ được ưu tiên hiển thị thay vì GoogleMapUrl.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Hủy</button>
+                    <button class="btn btn-dark" type="submit">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @if (TempData["EditError"] != null)
+    {
+        <script>alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["EditError"])));</script>
+    }
+    @if (TempData["EditSuccess"] != null)
+    {
+        <script>alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["EditSuccess"])));</script>
+    }
+}
